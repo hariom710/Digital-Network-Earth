@@ -1,6 +1,6 @@
 # PACKAGE_AND_DISTRIBUTION_SPECIFICATION.md
 
-Future npm package design. No package.json, publication or name reservation in Phase 01.
+Future npm package design. **Phase 02 status:** `package.json` created with version `0.1.0-dev.0` and `"private": true` (publication blocked); `package-lock.json` generated and `npm ci` verified; exports map exposes only the implemented core entry; no React entry yet. `npm view digital-network-earth` returned E404 (not published) — availability is not guaranteed and no name was reserved. Three.js, React, R3F and Drei are externalized in the Vite library config and declared as peers (React-family peers optional). No publication, tag or release occurred.
 
 ## Naming
 

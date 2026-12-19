@@ -5,8 +5,9 @@ Known issues, limitations and historical disclosures. Resolved historical items 
 | ID | Issue | Severity | Impact | Affected phase | Resolution criteria | Status |
 |---|---|---|---|---|---|---|
 | I-001 | Original reference image missing (`docs/references/earth-reference.webp`) | High | Blocks all visual implementation and owner visual acceptance (D-02) | 04–19, 21 | Owner supplies original image; path verified; visual requirements confirmed | ACTIVE |
-| I-002 | Natural Earth primary-source license not verified | High | Cannot legally confirm redistribution before bundling | 03, 17 | Primary-source evidence recorded in ASSET_AND_LICENSE_REGISTER | ACTIVE |
-| I-003 | npm package-name availability unverified | Medium | proposed name may be unavailable (D-06) | 17 | Registry check; scoped-name decision if needed | ACTIVE |
+| I-002 | Natural Earth primary-source license not verified | High | Cannot legally confirm redistribution before bundling | 03, 17 | Primary-source evidence recorded in ASSET_AND_LICENSE_REGISTER | RESOLVED — verified 2026-12-19 from naturalearthdata.com terms of use; public domain, no permission or credit required |
+| I-003 | npm package-name availability unverified | Medium | proposed name may be unavailable (D-06) | 17 | Registry check; scoped-name decision if needed | PARTIALLY RESOLVED — `npm view digital-network-earth` returned E404 (not published); availability not guaranteed; no name reserved |
+| I-011 | Remote CI execution status unknown immediately after push | Low | Cannot claim CI passed without observed result | 02 | Inspect GitHub Actions result after push | ACTIVE (local checks passed) |
 | I-004 | Hardware-accelerated WebGL rendering not yet verified in browser context | Medium | Headless check only; real GPU path unconfirmed | 04+ | Browser WebGL2 + GPU renderer check on target hardware | ACTIVE |
 | I-005 | Performance measurements not yet taken | Medium | No numeric budgets can be claimed | 15 | Benchmarks recorded per PERFORMANCE spec | ACTIVE |
 | I-006 | Exact portfolio WebGL context inventory incomplete | Low | Multiple-context limit risk at integration | 21 | Count Ball/Computers/Stars/Earth Canvases before integration | ACTIVE |

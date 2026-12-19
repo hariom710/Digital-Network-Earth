@@ -1,6 +1,6 @@
 # PERFORMANCE_MASTER_SPECIFICATION.md
 
-Performance engineering strategy. No measurements have been taken; no numeric budgets are final. GTX 1650 is one measured baseline, not proof of universal performance. No universal 60 FPS guarantee.
+Performance engineering strategy. **Phase 02 geographic measurements (Node 22.21.1, Windows 11):** source GeoJSON 1,636,166 bytes; 1,421 polygons, 1,422 rings, 60,669 vertices; 240,000 candidates → 68,970 accepted land candidates → 60,000 particles; asset 720,000 bytes; verified SHA-256 `ef5bfa4fe…`; repeat generation byte-identical; unit suite 25 tests in ~0.37 s, integration 2 tests in ~0.36 s, browser smoke ~0.39 s, Vite build ~0.03 s. These are preprocessing/tooling measurements only — **no rendering, frame-time or FPS measurements exist**. No numeric frame budgets are final; no universal 60 FPS guarantee.
 
 ## Priority order
 

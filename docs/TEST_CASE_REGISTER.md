@@ -1,6 +1,36 @@
 # TEST_CASE_REGISTER.md
 
-Stable test cases. All are **NOT RUN** until executed and evidenced in a phase report. Requirement IDs: `docs/MASTER_PROJECT_REQUIREMENTS.md`. Feature IDs: `docs/MASTER_FEATURE_REGISTER.md`. Animation IDs: `docs/ANIMATION_MASTER_SPECIFICATION.md`.
+Stable test cases. Requirement IDs: `docs/MASTER_PROJECT_REQUIREMENTS.md`. Feature IDs: `docs/MASTER_FEATURE_REGISTER.md`. Animation IDs: `docs/ANIMATION_MASTER_SPECIFICATION.md`.
+
+## Phase 02 execution results (verified)
+
+Command evidence: `npm test` (25 unit + 2 integration passed), `npm run test:e2e` (1 Chromium smoke passed), `npm run geo:verify` (PASS), deterministic regeneration hash comparison, `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run build`.
+
+| Test ID | Result | Evidence / scope |
+|---|---|---|
+| TC-001 | PASS | `normalizeLongitude` boundary and wrap cases |
+| TC-002 | PASS | latitude validation, NaN/Infinity rejection |
+| TC-003 | PASS | geographic-to-Cartesian conversions |
+| TC-005 | PASS | Polygon/MultiPolygon parsing (1,421 polygons) |
+| TC-006 | PASS | interior hole exclusion |
+| TC-007 | PASS | antimeridian-crossing ring test |
+| TC-008 | PASS | land containment (unit + representative real locations) |
+| TC-009 | PASS | seeded generator reproducibility |
+| TC-010 | PASS | polar/equatorial distribution check (sampling utility) |
+| TC-011 | PASS | disconnected island containment |
+| TC-012 | PASS | polar inclusion; generated latitude range -89.50..83.39 |
+| TC-013 | PASS | repeated generation produced identical SHA-256 |
+| TC-014 | PASS | asset checksum and manifest validation |
+| TC-015 | PASS | generated from Natural Earth polygons; no invented shapes |
+| TC-016 | PASS | primary-source public-domain evidence recorded |
+| TC-017 | PASS | geographic round trips |
+| TC-019 | PASS | measured asset size 720,000 bytes |
+| TC-020 | PASS | local typed-array load, no network |
+| TC-069 | PASS | browser console error collection in smoke test |
+| TC-087 | PASS | repository secret-pattern scan |
+| TC-094 | PASS | declaration generation and type checking |
+
+All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation, TC-018 bulk validation, all rendering/animation/integration cases). No rendering or animation test is claimed passed.
 
 ## Geography and coordinates
 

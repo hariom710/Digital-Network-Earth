@@ -2,15 +2,22 @@
 
 Contribution workflow. Development commands remain **PLANNED** until Phase 02 verifies them.
 
-## Repository setup (planned commands)
+## Repository setup (verified in Phase 02)
 
 ```bash
 git clone https://github.com/hariom710/Digital-Network-Earth.git
 cd Digital-Network-Earth
-# npm ci  -- available only after Phase 02 creates and verifies the lockfile
+npm ci
+npm run typecheck
+npm run lint
+npm run format:check
+npm test
+npm run geo:verify
+npm run build
+npm run test:e2e
 ```
 
-Required environment: Node.js 22 baseline, npm, Git. TypeScript 5.9.3 and Three.js 0.180.0 baselines to be pinned in Phase 02.
+Required environment: Node.js 22.21.1 (baseline 22), npm 11.11.0, Git 2.51.0. Pinned versions: TypeScript 5.9.3, Three.js 0.180.0, Vite 8.4.4, Vitest 5.1.2, Playwright 1.66.0, ESLint 10.17.0, Prettier 3.10.3. Geographic commands: `npm run geo:prepare`, `npm run geo:generate`, `npm run geo:verify`. Renderer, adapters and final demo remain planned.
 
 ## Development workflow
 

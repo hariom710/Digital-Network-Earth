@@ -15,10 +15,18 @@ Asset provenance and licensing record. No third-party license has been verified 
 
 | Asset | Source | Resolution | License evidence | Redistribution | Status |
 |---|---|---|---|---|---|
-| Natural Earth land/coastlines | Planned official source | 1:50m candidate, 1:10m evaluation | **UNVERIFIED** — primary source not checked | Must be confirmed before bundling | NOT DOWNLOADED |
-| Bundled typed-array derivative | Planned preprocessing of above | Derived | Subject to source verification | Only after evidence recorded | NOT CREATED |
+| Natural Earth land GeoJSON | `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson` | 1:50m | **VERIFIED** — see evidence below | Permitted (public domain) | DOWNLOADED, temporary (gitignored) |
+| Bundled land particle asset | Derived from above | 1:50m | Derived from verified public-domain source | Permitted | GENERATED AND COMMITTED |
 
-Do not state that Natural Earth licensing has been verified. Record exact source URL, dataset version, checksum and license text here when verification occurs in Phase 03.
+### Verified license evidence (Phase 02)
+
+Primary source: `https://www.naturalearthdata.com/about/terms-of-use/` (accessed 2026-12-19). Exact statement: "All versions of Natural Earth raster + vector map data found on this website are in the public domain. You may use the maps in any manner, including modifying the content and design, electronic dissemination, and offset printing... No permission is needed to use Natural Earth. Crediting the authors is unnecessary."
+
+Dataset: `natural-earth-50m-land-2021-03-24`, 1,420 features (Polygon/MultiPolygon), 1,636,166 bytes, SHA-256 `e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b`. Downstream vector source: official Natural Earth vector repository `nvkelso/natural-earth-vector`.
+
+Generated runtime asset: `assets/geography/runtime/land-particles.bin`, 720,000 bytes, SHA-256 `ef5bfa4fe0c1b30a2cedc22dca54dcd2a1ab12c78891a2e37d4fbb898c1318ae`, 60,000 particles, seed 7102026, deterministic byte-identical regeneration verified.
+
+The raw downloaded GeoJSON and provenance file are temporary preprocessing artifacts and are gitignored; only the derived compact asset is committed. No large archive is committed.
 
 ## Reference image
 

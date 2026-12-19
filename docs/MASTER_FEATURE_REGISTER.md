@@ -2,6 +2,10 @@
 
 Complete feature inventory. Every feature is **NOT STARTED** unless a phase report records implementation. Requirement IDs reference `docs/MASTER_PROJECT_REQUIREMENTS.md`; test references are mapped in `docs/TEST_CASE_REGISTER.md`. Priority: P0 (core), P1 (important), P2 (enhancement).
 
+## Phase 02 supporting implementation (no rendering features complete)
+
+The following features have **utility-level implementation only**; their rendering/user-facing behavior remains NOT STARTED: F-004 (coordinate convention), F-013 (antimeridian utility), F-014 (deterministic sampling + generated asset), F-018 (coordinate conversion), F-019 (latitude-density correction), F-020 (coordinate validation). F-009 (continent particles) remains NOT STARTED: only candidate classification and a particle asset exist, not rendered particles. No node, connection, transmission, atmosphere, interaction, adapter or demo feature is implemented.
+
 ## Globe foundation
 
 | ID | Name | Description | Req | Phase | Dependencies | Pri | Acceptance | Test refs | Status |
