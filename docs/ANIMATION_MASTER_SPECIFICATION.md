@@ -1,5 +1,7 @@
 # ANIMATION_MASTER_SPECIFICATION.md
 
+**Phase 04 implementation:** `RotationController` maintains one normalized quaternion with world-axis yaw/pitch composition; delta-time accumulated auto-rotation (speed 0.075 rad/s, direction ±1), exponential damping, idle delay, eased resume blend, explicit pause precedence, reset and reduced-motion state. Pointer interaction pauses auto-rotation but does not pause network clocks. Smooth speed/direction changes verified in browser. A-01/A-02/A-03/A-05/A-13/A-14/A-15/A-16/A-17/A-18 are implemented at engine level; A-11 atmosphere animation is static glow only.
+
 **Phase 03 implementation:** `AnimationClock` supplies one elapsed/delta source with pause, resume, reset, time injection and a 0.1 s jump clamp; no per-particle timers and no React state updates. Node pulse (A-04), connection intensity (A-07), traveling particles (A-09) and analytic trails (A-10) are GPU-driven from shared uniforms; decorative motion (A-06) uses shared deterministic displacement. Automatic rotation (A-01) and reduced-motion handling remain Phase 04. Pause/resume continuity is browser-verified.
 
 Animation system design. Proposed only; no implementation in Phase 01. One authoritative animation clock per instance. No per-particle timers, no per-frame React state updates, no geometry rebuilds per frame.

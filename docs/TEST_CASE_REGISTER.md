@@ -48,6 +48,14 @@ Command evidence: `npm test` (25 unit + 2 integration passed), `npm run test:e2e
 | TC-117 | PASS | browser pause/resume continuity |
 | TC-118 | PASS | six viewport screenshots |
 | TC-119 | PASS | four layer screenshots |
+| TC-120 | PASS | six independent viewport tests with WebGL, overflow and screenshot assertions; CI run 50503266956 success |
+| TC-121 | PASS | browser atmosphere on/off screenshot comparison |
+| TC-122 | PASS | quaternion assertions across frames and direction reversal |
+| TC-123 | PASS | mouse drag state INTERACTING and resume |
+| TC-124 | PASS | synthetic touch pointer events and cancellation |
+| TC-125 | PASS | pause/reset browser assertions |
+| TC-126 | PASS | reduced-motion browser context |
+| TC-127 | PASS | dispose with no page errors |
 
 All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation, TC-018 bulk validation, all rendering/animation/integration cases). No rendering or animation test is claimed passed. TC-101…TC-107 were appended during the Phase 02 CI correction; their purpose is clean-checkout source provisioning regression coverage.
 
@@ -204,3 +212,11 @@ All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation
 | TC-117 | Browser pause/resume clock continuity | AR-12 | F-071 | 03 | PASS |
 | TC-118 | Representative viewport sanity 320–1920 | IR-09 | F-091 (partial) | 03 | PASS |
 | TC-119 | Individual rendering layer evidence capture | TR-05 | F-009, F-021, F-032, F-043 | 03 | PASS |
+| TC-120 | Independent viewport tests with overflow and WebGL assertions | TR-04 | F-091 | 04 | PASS |
+| TC-121 | Atmosphere renders and can be disabled | TR-03, VR-07 | F-051, F-052 | 04 | PASS |
+| TC-122 | Continuous directional rotation and speed changes | AR-01, AR-02, AR-03 | F-062, F-067, F-068 | 04 | PASS |
+| TC-123 | Mouse drag interaction and auto-rotation pause | AR-10, AR-13 | F-063 | 04 | PASS |
+| TC-124 | Touch drag and pointer cancellation | AR-10 | F-064 | 04 | PASS |
+| TC-125 | Explicit pause precedence and orientation reset | AR-12, AR-13 | F-070 | 04 | PASS |
+| TC-126 | Reduced-motion preference respected while drag works | AR-14 | F-092 | 04 | PASS |
+| TC-127 | Repeated disposal and listener cleanup | FR-06 | F-089 | 04 | PASS |

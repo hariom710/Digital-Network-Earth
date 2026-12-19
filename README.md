@@ -23,12 +23,12 @@
     <img src="https://img.shields.io/badge/LinkedIn-Hariom%20Balang-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="linkedin" />
   </a>
   <img src="https://img.shields.io/badge/License-MIT-22D3EE?style=for-the-badge" alt="MIT license" />
-  <img src="https://img.shields.io/badge/Status-Phase%2003-8B5CF6?style=for-the-badge" alt="development status" />
+  <img src="https://img.shields.io/badge/Status-Phase%2004-8B5CF6?style=for-the-badge" alt="development status" />
 </p>
 
 ---
 
-> **Project status:** Phase 03 implemented and browser-verified. A real WebGL 2 globe with 60,000 geographic particles, 178 animated nodes, 395 curved connections and 3,950 traveling light points renders in the development preview. D-15 permits work from approved specifications without the private reference image. There is **no published package, public adapter or final atmosphere yet**. See [Development Progress](#development-progress), [Development Preview](#development-preview) and [Documentation](#documentation).
+> **Project status:** Phase 04 implemented and browser-verified. The real WebGL 2 globe now has a Fresnel atmosphere, refined dark-ocean shading, smooth quaternion-based automatic rotation, mouse/touch drag, damping, idle delay, eased auto-resume and explicit reduced-motion support. 52 unit, 2 integration and 19 browser tests pass; remote CI is verification-only. There is **no published package or public adapter yet**. See [Development Progress](#development-progress), [Development Preview](#development-preview) and [Documentation](#documentation).
 
 ---
 
@@ -71,11 +71,11 @@ All values above are proposed starting points, not final choices. Under approved
 
 ##  Development Preview
 
-![Actual Phase 03 WebGL 2 globe rendering](docs/Reports/Phase_03_Evidence/01-full-globe.png)
+![Actual Phase 04 WebGL 2 globe rendering with atmosphere](docs/Reports/Phase_04_Evidence/02-combined-globe.png)
 
-Run `npm run dev` and open the preview URL. Query parameters support engineering inspection: `?time=1` fixes animation time, `?layer=continents|nodes|connections|transmission` isolates a layer, `?view=front|side|top|back` selects a camera viewpoint, and `?dpr=1` fixes device pixel ratio.
+Run `npm run dev` and open the preview URL. Query parameters support engineering inspection: `?time=1` fixes animation time, `?layer=continents|nodes|connections|transmission|atmosphere` isolates a layer, `?view=front|side|top|back` selects a camera viewpoint, `?dpr=1` fixes device pixel ratio, `?rotate=0` disables auto-rotation, `?speed=` and `?dir=-1` adjust rotation, `?atmosphere=0` or `?atmIntensity=` controls the glow, `?paused=1` freezes the animation clock, and `?interaction=0` disables pointer controls.
 
-Current verified preview statistics: 60,000 land particles, 178 nodes (130 geographic + 48 decorative), 395 connections, 3,950 transmission points, 5 draw calls, 64,128 rendered points and 12,456 triangles. Additional screenshots are in [docs/Reports/Phase_03_Evidence](docs/Reports/Phase_03_Evidence). Measurements were taken on a headless SwiftShader renderer — not representative of GPU hardware.
+Current verified preview statistics: 60,000 land particles, 178 nodes (130 geographic + 48 decorative), 395 connections, 3,950 transmission points, **6 draw calls**, 64,128 rendered points and 18,472 triangles. Phase 04 before/after evidence is in [docs/Reports/Phase_04_Evidence](docs/Reports/Phase_04_Evidence); Phase 03 evidence remains in [Phase_03_Evidence](docs/Reports/Phase_03_Evidence). Measurements were taken on a headless SwiftShader renderer — not representative of GPU hardware.
 
 ##  Highlights
 
@@ -210,7 +210,7 @@ The original 21-phase roadmap was consolidated into eight comprehensive phases b
 | 01 | Master documentation, governance and architecture | Complete with limitations |
 | 02 | Development infrastructure and geographic data processing | Complete with limitations |
 | 03 | Globe foundation, continent particles, nodes, connections, transmission | Implemented and browser-verified (pending final CI) |
-| 04 | Atmosphere, ocean depth, rotation and interaction | Planned |
+| 04 | Atmosphere, ocean depth, rotation and interaction | Implemented and browser-verified (pending final CI) |
 | 05 | Core engine, public API, adapters, responsive rendering and recovery | Planned |
 | 06 | Demo, performance, accessibility, security and privacy | Planned |
 | 07 | Packaging, consumer verification, comprehensive testing, owner acceptance | Planned |
@@ -259,7 +259,8 @@ The original 21-phase roadmap was consolidated into eight comprehensive phases b
 | [PHASE_02_REPORT.md](docs/Reports/PHASE_02_REPORT.md) | Available — Phase 02 report |
 | [PHASE_02_CI_CORRECTION_REPORT.md](docs/Reports/PHASE_02_CI_CORRECTION_REPORT.md) | Available — CI correction report |
 | [PHASE_03_REPORT.md](docs/Reports/PHASE_03_REPORT.md) | Available — historical BLOCKED report + reconciliation |
-| [PHASE_03_FINAL_REPORT.md](docs/Reports/PHASE_03_FINAL_REPORT.md) | Available — Phase 03 implementation report |
+| [PHASE_03_FINAL_REPORT.md](docs/Reports/PHASE_03_FINAL_REPORT.md) | Available - Phase 03 implementation report |
+| [PHASE_04_REPORT.md](docs/Reports/PHASE_04_REPORT.md) | Available - Phase 04 implementation report |
 
 ##  Contributing
 

@@ -6,6 +6,10 @@ Complete feature inventory. Every feature is **NOT STARTED** unless a phase repo
 
 Implemented at engine level (no public API yet): F-001 genuine 3D globe, F-003 ocean sphere, F-009 continent particles, F-017 geographic gradients, F-021/F-022 geographic and decorative nodes, F-024/F-025 node glow and pulse, F-027 controlled decorative movement, F-029 deterministic placement, F-030 node validation, F-032/F-033 curved and elevated connections, F-034/F-035 triangles and polygons, F-038 connection intensity animation, F-040/F-050 endpoint synchronization, F-041 bounded topology, F-042 batched geometry, F-043/F-044/F-046 traveling particles and trails, F-047/F-049 transmission config and path following. F-002 radius and F-006 transparency are configurable in the engine. Remaining features (public presets, camera controls, React adapters, final demo, atmosphere) stay NOT STARTED. See `docs/Reports/PHASE_03_FINAL_REPORT.md`.
 
+## Phase 04 implementation status
+
+Implemented at engine level: F-051/F-052 atmosphere glow and Fresnel effect, F-053 ocean shading refinement, F-054 depth enhancement, F-062 automatic rotation, F-063 mouse drag, F-064 touch drag, F-065 rotation damping, F-066 rotation resumption, F-067/F-068 speed and direction changes, F-070 camera/orientation reset, F-072 programmatic rotation state, partial F-092 reduced-motion support. F-069 optional zoom, public controls API and full Phase 05/06 features remain NOT STARTED. No feature ID was renumbered.
+
 ## Phase 02 supporting implementation (no rendering features complete)
 
 The following features have **utility-level implementation only**; their rendering/user-facing behavior remains NOT STARTED: F-004 (coordinate convention), F-013 (antimeridian utility), F-014 (deterministic sampling + generated asset), F-018 (coordinate conversion), F-019 (latitude-density correction), F-020 (coordinate validation). F-009 (continent particles) remains NOT STARTED: only candidate classification and a particle asset exist, not rendered particles. No node, connection, transmission, atmosphere, interaction, adapter or demo feature is implemented.
