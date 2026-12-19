@@ -36,6 +36,18 @@ Command evidence: `npm test` (25 unit + 2 integration passed), `npm run test:e2e
 | TC-105 | PASS | repo root resolved from module URL, not `process.cwd()` |
 | TC-106 | PASS | missing tracked source lock produces clear error |
 | TC-107 | PASS | wrong feature count rejected by byte validation |
+| TC-108 | PASS | clock unit suite |
+| TC-109 | PASS | config validation unit suite |
+| TC-110 | PASS | path evaluator unit suite |
+| TC-111 | PASS | motion determinism unit suite |
+| TC-112 | PASS | node generator unit suite |
+| TC-113 | PASS | topology unit suite |
+| TC-114 | PASS | resource manager unit suite |
+| TC-115 | PASS | Playwright WebGL 2/shader/renderer assertions |
+| TC-116 | PASS | canvas pixel comparison at fixed times 1 and 5 |
+| TC-117 | PASS | browser pause/resume continuity |
+| TC-118 | PASS | six viewport screenshots |
+| TC-119 | PASS | four layer screenshots |
 
 All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation, TC-018 bulk validation, all rendering/animation/integration cases). No rendering or animation test is claimed passed. TC-101…TC-107 were appended during the Phase 02 CI correction; their purpose is clean-checkout source provisioning regression coverage.
 
@@ -180,3 +192,15 @@ All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation
 | TC-105 | Cross-platform path resolution | GR-11 | F-014 | 02 | PASS |
 | TC-106 | Missing tracked source lock handled | GR-02 | F-014 | 02 | PASS |
 | TC-107 | Source feature-count validation | GR-01 | F-014 | 02 | PASS |
+| TC-108 | Animation clock advance, clamp, pause/resume, injection | AR-01, AR-12 | F-062, F-071 | 03 | PASS |
+| TC-109 | Render configuration validation | FR-05, SR-05 | F-073 | 03 | PASS |
+| TC-110 | Curved path endpoints, elevation, duplicate/antipodal cases | NR-06, NR-08 | F-032 | 03 | PASS |
+| TC-111 | Deterministic bounded node motion | AR-05, NR-07 | F-022 | 03 | PASS |
+| TC-112 | Deterministic node generation and categories | NR-01, NR-02, GR-07 | F-021, F-022, F-029 | 03 | PASS |
+| TC-113 | Bounded deduplicated topology with polygons | NR-04, NR-05 | F-034, F-035, F-041 | 03 | PASS |
+| TC-114 | Library-owned resource disposal once | FR-06 | F-089 | 03 | PASS |
+| TC-115 | WebGL 2 context, shader compile, draw calls, console errors | TR-03, VR-02 | F-001, F-009 | 03 | PASS |
+| TC-116 | Rendered pixels change between fixed animation times | AR-07, TR-03 | F-043 | 03 | PASS |
+| TC-117 | Browser pause/resume clock continuity | AR-12 | F-071 | 03 | PASS |
+| TC-118 | Representative viewport sanity 320–1920 | IR-09 | F-091 (partial) | 03 | PASS |
+| TC-119 | Individual rendering layer evidence capture | TR-05 | F-009, F-021, F-032, F-043 | 03 | PASS |

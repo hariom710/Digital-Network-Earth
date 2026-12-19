@@ -1,5 +1,7 @@
 # TESTING_MASTER_SPECIFICATION.md
 
+**Phase 03 verification:** 42 unit tests (7 files), 2 geographic integration tests and 7 Playwright browser tests pass. Browser tests verify WebGL 2 context, shader compilation (no console/shader errors), five draw calls, 64,128 rendered points, 12,456 triangles, pixel-level frame differences between fixed animation times, pause/resume continuity, six representative viewport widths and capture 17 real screenshots. New test IDs TC-108…TC-119 map to clock, config, path, motion, node, topology, lifecycle and browser checks; all PASS locally.
+
 CI verification order (corrected): checkout → setup-node → `npm ci` → typecheck → lint → format:check → `npm run geo:prepare` → unit tests → integration tests → `npm run geo:verify` → build → Playwright install → browser smoke. Geographic source preparation must precede integration tests because the real Natural Earth test reads the local source; the test now emits an actionable error instead of a bare ENOENT. New regression IDs TC-101…TC-107 cover missing-source acquisition, verified reuse, checksum rejection, corrupted-file replacement, cross-platform paths and missing-lock handling using injected fetchers (no live network in unit tests). Real-data integration tests are never skipped or weakened.
 
 Testing strategy. All tests are **NOT RUN** until their implementation phase; stable IDs and mappings live in `docs/TEST_CASE_REGISTER.md`.

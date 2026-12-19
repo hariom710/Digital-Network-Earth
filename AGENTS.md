@@ -26,7 +26,7 @@ TypeScript 5.9.3 baseline; Three.js 0.180.0 baseline; WebGL 2; GLSL; typed array
 
 ## 6. Architectural boundaries
 
-Framework-independent core first. React is an adapter, never a core dependency. Separate renderer-owned and scene-only engine paths. No nested Canvas. No duplicate Three.js runtime where avoidable. Dependency direction is one-way: core → adapters; adapters never imported by core. See `docs/ARCHITECTURE_MASTER_SPECIFICATION.md`.
+Framework-independent core first. React is an adapter, never a core dependency. Separate renderer-owned and scene-only engine paths. No nested Canvas. No duplicate Three.js runtime where avoidable. Dependency direction is one-way: core → adapters; adapters never imported by core. The library is completely hosting-independent (D-16): no hosting SDKs, APIs, servers, databases or keys; it renders directly inside any compatible host website and retains offline runtime. See `docs/ARCHITECTURE_MASTER_SPECIFICATION.md`.
 
 ## 7. Permanent owner requirements
 
@@ -46,7 +46,7 @@ Conflicts must be identified explicitly; the higher-authority instruction wins. 
 
 ## 9. Approved owner decisions
 
-D-01…D-14 are APPROVED and authoritative. Register: `docs/OWNER_DECISION_REGISTER.md`. D-14 establishes eight comprehensive phases without reducing scope. Do not reopen decisions without material new evidence.
+D-01…D-16 are APPROVED and authoritative. Register: `docs/OWNER_DECISION_REGISTER.md`. D-14 establishes eight comprehensive phases; D-15 permits visual work from approved specifications without the original image; D-16 requires complete hosting independence. Do not reopen decisions without material new evidence.
 
 ## 10. Phase-based implementation workflow
 

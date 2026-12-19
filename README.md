@@ -23,12 +23,12 @@
     <img src="https://img.shields.io/badge/LinkedIn-Hariom%20Balang-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="linkedin" />
   </a>
   <img src="https://img.shields.io/badge/License-MIT-22D3EE?style=for-the-badge" alt="MIT license" />
-  <img src="https://img.shields.io/badge/Status-Phase%2002-8B5CF6?style=for-the-badge" alt="development status" />
+  <img src="https://img.shields.io/badge/Status-Phase%2003-8B5CF6?style=for-the-badge" alt="development status" />
 </p>
 
 ---
 
-> **Project status:** Phase 02 complete with limitations. The npm project, build/test infrastructure and verified Natural Earth geographic utilities and asset now exist. There is **no published package, no globe implementation, no animation and no screenshots yet**. Rendering features below remain **planned**, not delivered. See [Development Progress](#development-progress) and [Documentation](#documentation).
+> **Project status:** Phase 03 implemented and browser-verified. A real WebGL 2 globe with 60,000 geographic particles, 178 animated nodes, 395 curved connections and 3,950 traveling light points renders in the development preview. D-15 permits work from approved specifications without the private reference image. There is **no published package, public adapter or final atmosphere yet**. See [Development Progress](#development-progress), [Development Preview](#development-preview) and [Documentation](#documentation).
 
 ---
 
@@ -50,11 +50,11 @@ The intended result is a premium futuristic digital Earth suitable for a high-en
 -  **Motion** — animated data transmission along real connections, traveling light particles with trails, pulsating nodes, atmospheric glow and smooth continuous rotation.
 -  **Presentation** — strong three-dimensional depth, transparent surrounding background, and support from small embedded containers to full-screen rendering.
 
-All values above are proposed starting points, not final choices. Colors, particle density and proportions must be refined against the owner-provided reference image before visual implementation. This entire section is **planned**, not yet rendered.
+All values above are proposed starting points, not final choices. Under approved D-15, visual implementation proceeds from these specifications without the private reference image; values can be refined if the image is later supplied. The Phase 03 engine renders these concepts now; final visual acceptance remains a separate owner gate.
 
 ##  Planned Features
 
-> All items in this section are **planned** and not yet implemented.
+> Phase 03 implements the globe, geographic particles, nodes, topology, curved connections and data-transmission layers at engine level. Items below that are not yet implemented — atmosphere, automatic rotation, public adapters and final demo — remain **planned**.
 
 -  Framework-independent Three.js core with an explicit renderer / camera / resource ownership boundary
 -  Accurate continent particles from bundled Natural Earth geographic data
@@ -68,6 +68,14 @@ All values above are proposed starting points, not final choices. Colors, partic
 -  Standalone and scene-only React adapters — **no nested Canvas instances**
 -  Strongly typed, validated, updatable configuration API
 -  Offline operation: no telemetry, tracking, remote APIs, mandatory keys or backend
+
+##  Development Preview
+
+![Actual Phase 03 WebGL 2 globe rendering](docs/Reports/Phase_03_Evidence/01-full-globe.png)
+
+Run `npm run dev` and open the preview URL. Query parameters support engineering inspection: `?time=1` fixes animation time, `?layer=continents|nodes|connections|transmission` isolates a layer, `?view=front|side|top|back` selects a camera viewpoint, and `?dpr=1` fixes device pixel ratio.
+
+Current verified preview statistics: 60,000 land particles, 178 nodes (130 geographic + 48 decorative), 395 connections, 3,950 transmission points, 5 draw calls, 64,128 rendered points and 12,456 triangles. Additional screenshots are in [docs/Reports/Phase_03_Evidence](docs/Reports/Phase_03_Evidence). Measurements were taken on a headless SwiftShader renderer — not representative of GPU hardware.
 
 ##  Highlights
 
@@ -201,7 +209,7 @@ The original 21-phase roadmap was consolidated into eight comprehensive phases b
 | 00 / 00B / 00C | Historical preliminary phases | Complete |
 | 01 | Master documentation, governance and architecture | Complete with limitations |
 | 02 | Development infrastructure and geographic data processing | Complete with limitations |
-| 03 | Globe foundation, continent particles, nodes, connections, transmission | Planned — blocked by D-02 |
+| 03 | Globe foundation, continent particles, nodes, connections, transmission | Implemented and browser-verified (pending final CI) |
 | 04 | Atmosphere, ocean depth, rotation and interaction | Planned |
 | 05 | Core engine, public API, adapters, responsive rendering and recovery | Planned |
 | 06 | Demo, performance, accessibility, security and privacy | Planned |
@@ -249,6 +257,9 @@ The original 21-phase roadmap was consolidated into eight comprehensive phases b
 | [PROJECT_UNDERSTANDING_REPORT.md](docs/Reports/PROJECT_UNDERSTANDING_REPORT.md) | Available — historical introductory report |
 | [PHASE_01_REPORT.md](docs/Reports/PHASE_01_REPORT.md) | Available — Phase 01 report |
 | [PHASE_02_REPORT.md](docs/Reports/PHASE_02_REPORT.md) | Available — Phase 02 report |
+| [PHASE_02_CI_CORRECTION_REPORT.md](docs/Reports/PHASE_02_CI_CORRECTION_REPORT.md) | Available — CI correction report |
+| [PHASE_03_REPORT.md](docs/Reports/PHASE_03_REPORT.md) | Available — historical BLOCKED report + reconciliation |
+| [PHASE_03_FINAL_REPORT.md](docs/Reports/PHASE_03_FINAL_REPORT.md) | Available — Phase 03 implementation report |
 
 ##  Contributing
 

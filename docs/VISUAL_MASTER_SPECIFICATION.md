@@ -1,5 +1,9 @@
 # VISUAL_MASTER_SPECIFICATION.md
 
+**D-15 (APPROVED):** visual implementation proceeds from this specification and the approved master documents without the original reference image. "Provisional" marks values that must still be refined if the owner later supplies the image; it is no longer an implementation blocker. No pixel-perfect claim is made, no substitute image is used and no reference asset is redistributed.
+
+**Phase 03 visual result (D-15):** implemented palette uses provisional Reference Network values; observed live rendering shows accurate Asian landmasses, dark ocean, cyan-dominant continents with violet/magenta accents, visible node glow, thin curved connections and traveling pulses. An initial saturation defect (large white node blobs) was found by screenshot inspection and corrected by reducing point-size scaling and additive intensity; final screenshots are in `docs/Reports/Phase_03_Evidence/`. No pixel-perfect claim or reference analysis is possible without the owner image. Atmosphere, final depth polish and premium demo remain Phase 04/06.
+
 Intended visual appearance. **All visual requirements are PROVISIONAL** until the owner supplies `docs/references/earth-reference.webp` (D-02). No reference image has been inspected; no screenshots exist; no pixel-perfect match is claimed; no substitute image is authorized.
 
 ## Visual target

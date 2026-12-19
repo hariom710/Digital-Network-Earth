@@ -1,5 +1,7 @@
 # PERFORMANCE_MASTER_SPECIFICATION.md
 
+**Phase 03 measured preview (headless Chromium, SwiftShader software renderer — NOT GTX 1650):** initialization 920.9 ms (asset fetch + shader compile); average CPU frame 2.8 ms; draw calls 5; rendered points 64,128; triangles 12,456; particle count 60,000; nodes 178; connections 395; transmission points 3,950. Viewport tests covered 320–1920 px at DPR 1. These are software-rendering measurements and must not be extrapolated to GPU hardware or FPS guarantees. Frame-time percentiles, heap and disposal memory comparisons remain for Phase 06/15.
+
 Performance engineering strategy. **Phase 02 geographic measurements (Node 22.21.1, Windows 11):** source GeoJSON 1,636,166 bytes; 1,421 polygons, 1,422 rings, 60,669 vertices; 240,000 candidates → 68,970 accepted land candidates → 60,000 particles; asset 720,000 bytes; verified SHA-256 `ef5bfa4fe…`; repeat generation byte-identical; unit suite 25 tests in ~0.37 s, integration 2 tests in ~0.36 s, browser smoke ~0.39 s, Vite build ~0.03 s. These are preprocessing/tooling measurements only — **no rendering, frame-time or FPS measurements exist**. No numeric frame budgets are final; no universal 60 FPS guarantee.
 
 ## Priority order

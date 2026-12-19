@@ -18,6 +18,8 @@ Authoritative owner decisions. All listed decisions are **APPROVED**. Approval t
 | D-12 | Git | Commit and push verified changes each phase after verification | Progressive GitHub history | AGENTS.md, ROADMAP | APPROVED |
 | D-13 | README | Portfolio-inspired design; maintain README each phase | Consistent professional presentation | README, AGENTS.md | APPROVED |
 | D-14 | Roadmap | Consolidate the original 21-phase roadmap into eight comprehensive phases without reducing scope, visual quality, animations, features, requirements, testing, documentation or acceptance criteria | Fewer governance boundaries with no loss of work | MASTER_IMPLEMENTATION_ROADMAP, all specifications, IMPLEMENTATION_PROGRESS | APPROVED |
+| D-15 | Visual prerequisite | Proceed without the original reference image using existing approved visual specifications; supersede the mandatory image requirement of D-02; preserve all visual quality, features, animations and geographic accuracy | Unblocks Phase 03 visual implementation without reducing scope | VISUAL_MASTER_SPECIFICATION, PHASE_03_REPORT, all rendering specs | APPROVED |
+| D-16 | Hosting independence | Digital Network Earth must remain completely hosting-independent: no Netlify dependency, no hosting-specific runtime APIs/SDKs, renders directly in consumer sites on any compatible host, no Earth server/backend/API keys, offline runtime preserved; existing automatic Netlify authorization applies only to this repository's CI and does not require using Netlify; no new hosting providers without approval | Keeps the library reusable and framework/host agnostic | ARCHITECTURE, SECURITY, PACKAGE, INTEGRATION, VISUAL specs | APPROVED |
 
 ## Unresolved decisions
 
@@ -25,4 +27,4 @@ No unresolved decisions registered. New unresolved items must be added here with
 
 ## Decision counts
 
-14 APPROVED decisions (D-01…D-14). D-01…D-13 are unchanged by D-14.
+16 APPROVED decisions (D-01…D-16). D-15 supersedes only D-02's mandatory-image gate for visual implementation; D-02's non-redistribution and reference-analysis requirements remain in force should the image later be supplied. D-01…D-14 are unchanged by D-15/D-16.

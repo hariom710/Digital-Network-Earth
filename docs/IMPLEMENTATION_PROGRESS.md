@@ -9,7 +9,7 @@ Actual progress register. Phase numbers follow the D-14 eight-phase roadmap. Leg
 | 00C | COMPLETE WITH LIMITATIONS | README refinement, decisions acknowledged | — | Reference missing | Push verified | `ba08c7d…` |
 | 01 | COMPLETE WITH LIMITATIONS | Master specs, registers, MIT license, README | — | External evidence items | 112/100/100/18 IDs | `ffc5145…` |
 | 02 | COMPLETE WITH LIMITATIONS — CI verified | D-14 reconciliation; npm project; build/test infrastructure; geographic utilities and asset; clean-checkout source provisioning via tracked lock and pinned URL; CI prepares source before tests; 32 unit + 2 integration tests passing locally and in CI | — | D-02 blocks visual phases only | See PHASE_02_REPORT and PHASE_02_CI_CORRECTION_REPORT | `ed0bfd5…` correction commit |
-| 03 | NOT STARTED | — | Globe, particles, nodes, connections, transmission | D-02 original reference image | — | — |
+| 03 | COMPLETE WITH LIMITATIONS — pending commit | Real WebGL 2 globe: ocean, 60,000 GPU particles, 178 nodes, 395 connections, 3,950 transmission points, shared clock/GLSL, disposal, dev preview, 17 screenshots, 42 unit + 2 integration + 7 browser tests | Phase 04 atmosphere/rotation/interaction; public adapters; final demo | D-15 removed image gate; hardware GPU measurement still pending | `docs/Reports/PHASE_03_REPORT.md` (historical BLOCKED evidence) + `PHASE_03_FINAL_REPORT.md` | Pending phase commits |
 | 04 | NOT STARTED | — | Atmosphere, ocean depth, rotation, interaction | D-02 | — | — |
 | 05 | NOT STARTED | — | Core engine, API, adapters, responsive, recovery | D-02 for visual checks | — | — |
 | 06 | NOT STARTED | — | Demo, performance, accessibility, security | — | — | — |

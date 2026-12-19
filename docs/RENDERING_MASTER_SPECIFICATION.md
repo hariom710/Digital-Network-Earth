@@ -1,5 +1,7 @@
 # RENDERING_MASTER_SPECIFICATION.md
 
+**Phase 03 implementation:** ocean uses a 48×32 sphere with depth writing; continents use one BufferGeometry + Points with custom vertex/fragment shaders and soft circular falloff; nodes use one Points batch with shader pulse and additive blending; connections use one batched ribbon mesh (12 samples per path, double-sided additive) whose vertex shader recomputes curved paths from shared GLSL; transmission uses one Points batch with analytic head/tail interpolation on the same path function. Shared GLSL (`src/shaders/common.ts`) guarantees identical motion and arc math across layers. Five draw calls total; no post-processing. Atmosphere shell remains Phase 04.
+
 Rendering design for all six layers. Proposed only; no shaders or geometry are implemented in Phase 01.
 
 ## Ocean layer

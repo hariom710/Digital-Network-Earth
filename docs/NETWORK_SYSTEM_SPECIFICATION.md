@@ -1,5 +1,7 @@
 # NETWORK_SYSTEM_SPECIFICATION.md
 
+**Phase 03 implementation:** 130 geographic nodes sampled deterministically from the land asset plus 48 decorative nodes; bounded nearest-neighbour topology with degree limit 5 and total cap 620 produced 395 unique connections, including a deterministic 8-node polygonal ring. Endpoints and traveling particles share `motionPosition`/`arcPoint` GLSL functions, so moving decorative nodes keep connections and trails attached. Node/connection contracts are typed in `src/network/types.ts`; custom user topology remains Phase 12.
+
 Network topology and data contracts. Proposed only; no implementation in Phase 01.
 
 ## Node categories

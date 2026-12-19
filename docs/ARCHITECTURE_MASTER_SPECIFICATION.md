@@ -1,5 +1,7 @@
 # ARCHITECTURE_MASTER_SPECIFICATION.md
 
+**Phase 03 implementation:** added `src/config`, `src/animation`, `src/network`, `src/core`, `src/rendering/{ocean,continents,nodes,connections,transmission}`, `src/shaders`, `src/types` and a `createGlobeEngine` core that has no React import. `ResourceManager` tracks only library-owned GPU resources. The development preview owns the single renderer loop; core layers accept externally driven time. D-16 hosting independence is preserved — no hosting SDK, server, key or runtime network call exists in the library.
+
 Proposed system architecture. Nothing in this document is implemented during Phase 01. See `docs/MASTER_PROJECT_REQUIREMENTS.md` for requirement IDs and `docs/MASTER_FEATURE_REGISTER.md` for feature IDs.
 
 ## Principles
