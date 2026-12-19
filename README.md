@@ -1,0 +1,187 @@
+#  Digital Network Earth
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&section=header&text=Digital%20Network%20Earth&fontSize=42&fontAlignY=35&desc=Real-time%203D%20Earth%20%7C%20Three.js%20%7C%20TypeScript&descAlignY=58&color=gradient&fontColor=ffffff" alt="Digital Network Earth header" />
+</p>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1000&color=22D3EE&center=true&vCenter=true&width=900&lines=Framework-independent+Three.js+core;React+and+vanilla+adapters;Geographic+particle+globe;Network+nodes+and+connections" alt="animated typing" />
+</p>
+
+<p align="center">
+  An independent, reusable, open-source real-time 3D Earth visualization library — built for a premium developer portfolio and designed for any website, dashboard or application.
+</p>
+
+<p align="center">
+  <a href="https://github.com/hariom710/Digital-Network-Earth">
+    <img src="https://img.shields.io/badge/Source%20Code-181717?style=for-the-badge&logo=github&logoColor=white" alt="source code" />
+  </a>
+  <a href="https://github.com/hariom710">
+    <img src="https://img.shields.io/badge/GitHub-hariom710-0A66C2?style=for-the-badge&logo=github" alt="github profile" />
+  </a>
+  <a href="https://www.linkedin.com/in/hariombalang/">
+    <img src="https://img.shields.io/badge/LinkedIn-Hariom%20Balang-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="linkedin" />
+  </a>
+  <img src="https://img.shields.io/badge/License-MIT%20planned-22D3EE?style=for-the-badge" alt="license planned" />
+  <img src="https://img.shields.io/badge/Status-Phase%20000B-8B5CF6?style=for-the-badge" alt="development status" />
+</p>
+
+---
+
+> **Project status:** Early development. The repository currently contains documentation only — **no installable package, no globe implementation and no screenshots exist yet**. Everything described as a feature below is **planned**, not delivered. See [Development Progress](#-development-progress) for the verified state.
+
+---
+
+##  Overview
+
+**Digital Network Earth** is a framework-independent TypeScript and Three.js library for rendering a premium, futuristic digital Earth in real time. The intended visual direction is a dark ocean sphere, accurately sampled continent particles in cyan / blue / purple / magenta, glowing network nodes, elevated polygonal connections, traveling data particles, a Fresnel atmosphere and smooth interactive rotation over a transparent background.
+
+The library is being built as an **independent reusable package**, not as a component tightly coupled to any one website. Its first intended consumer is the [Hariom Balang portfolio](https://github.com/hariom710/hariombalang) — but only after the library is complete, tested and explicitly approved. The portfolio is **not modified** during library development.
+
+No static image, GIF, prerecorded video, rotating flat image or simple texture globe will be used. The result must be an actual WebGL 2 real-time 3D visualization.
+
+##  Planned Features
+
+> All items in this section are **planned** and not yet implemented.
+
+-  Framework-independent Three.js core with an explicit renderer / camera / resource ownership boundary
+-  Accurate continent particles from bundled Natural Earth geographic data
+-  Deterministic spherical sampling with reduced polar clustering
+-  Glowing, pulsating network nodes — decorative and geographically anchored
+-  Batched local, elevated-arc and long-distance network connections
+-  Luminous data particles following actual curved connection paths
+-  Animated transmission highlights and trails driven by shared shader time
+-  Fresnel-based atmospheric glow with no mandatory full-screen post-processing
+-  Continuous automatic rotation with damped mouse and touch interaction
+-  Standalone and scene-only React adapters — **no nested Canvas instances**
+-  Strongly typed, validated, updatable configuration API
+-  Offline operation: no telemetry, tracking, remote APIs, mandatory keys or backend
+
+##  Highlights
+
+-  **One system, many consumers** — core engine first, React as an integration layer
+-  **Portfolio-compatible baseline** — Three.js 0.180, React 19, React Three Fiber 9, Drei 10
+-  **GPU-first rendering** — BufferGeometry, Points, InstancedMesh, batched lines, GLSL shaders
+-  **Deterministic generation** — reproducible geography, nodes and topology
+-  **Lifecycle-safe** — owned GPU resources, listeners and controls are disposed; consumer-owned resources are never touched
+-  **Accessibility-aware** — respects explicit `prefers-reduced-motion` preferences
+
+##  Tech Stack
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=typescript,threejs,react,vite,node,git,github" alt="technology icons" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/React%20Three%20Fiber-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Three Fiber" />
+  <img src="https://img.shields.io/badge/WebGL%202-990000?style=for-the-badge" alt="WebGL 2" />
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Playwright-45BA4B?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright" />
+</p>
+
+| Layer | Technology | Role | Status |
+|---|---|---|---|
+| Core rendering | TypeScript, Three.js 0.180, WebGL 2, GLSL | Framework-independent engine | Planned |
+| React integration | React 19, React Three Fiber 9, Drei 10 (optional) | Standalone + scene-only adapters | Planned |
+| Geographic data | Natural Earth (evaluate 1:50m default, 1:10m high fidelity) | Offline, bundled, deterministic particles | Planned — licensing to verify |
+| Build | Vite, TypeScript 5.9 | Dev server, bundling, declarations | Planned |
+| Testing | Vitest, Playwright | Unit, browser and visual verification | Planned |
+| Quality | ESLint, Prettier | Linting and formatting | Planned |
+
+##  Architecture
+
+The framework-independent core is organized into coordinated rendering layers, all attached to one shared group so they stay synchronized during rotation and interaction:
+
+| Layer | Planned implementation |
+|---|---|
+| 1 — Ocean sphere | Dark spherical foundation with correct depth testing and back-face handling |
+| 2 — Continent particles | Points + BufferGeometry, deterministic geographic sampling, shader twinkle |
+| 3 — Network nodes | Glowing nodes on and slightly above the surface, shader pulse and motion |
+| 4 — Network connections | Batched LineSegments or ribbon geometry; local, arc and polygonal structures |
+| 5 — Data transmission | GPU-interpolated luminous particles following actual curved paths, with trails |
+| 6 — Atmosphere | Fresnel shader shell, additive glow, no mandatory post-processing |
+
+Consumers will be able to use the core in their own Three.js scene, mount a standalone adapter, or render a scene-only adapter inside an existing React Three Fiber Canvas. Three.js will be externalized from the distributed bundle to avoid duplicate copies.
+
+##  Public API Direction
+
+The final API will be established through implementation and verification. The following is **illustrative only** and is **not implemented**:
+
+```tsx
+import { DigitalEarth } from "digital-network-earth/react";
+
+export default function EarthSection() {
+  return (
+    <DigitalEarth
+      config={{
+        rotation: { enabled: true },
+        rendering: { transparentBackground: true },
+      }}
+    />
+  );
+}
+```
+
+| Config category | Purpose |
+|---|---|
+| `globe`, `rotation` | Radius, ocean styling, rotation speed and direction |
+| `continents` | Particle density, size, colors, twinkle |
+| `nodes` | Count, placement, pulse, movement, custom geographic nodes |
+| `connections` | Density, opacity, arc height, topology |
+| `transmission` | Speed, direction, frequency, size, trails |
+| `atmosphere`, `rendering` | Glow intensity, transparency, quality, device pixel ratio |
+| `camera`, `controls` | Framing, zoom limits, damping, input behavior |
+| `quality`, `customNetworkData` | Presets and consumer-supplied network data |
+
+##  Installation
+
+**Not available yet.** The repository does not currently contain a `package.json`, published package or verified install command. Installation, peer-dependency and integration instructions will be added here only after the packaging phase is implemented and verified with `npm pack` and independent example applications. Do not attempt to install this project from npm.
+
+##  Development Progress
+
+| Phase | Scope | Status |
+|---|---|---|
+| 00 | Repository discovery, environment validation, reference inspection | Complete |
+| 00B | Repository reconciliation, owner decision closure, README | Complete with limitations |
+| 01 | Master requirements, architecture, documentation and governance | Not started |
+| 02–21 | Infrastructure → verification → approved integration | Planned |
+
+**Verified environment baseline:** Windows 11; Node.js v22.21.1; npm 11.11.0; Git 2.51.0; TypeScript 5.9.3; Python 3.13.0; Chrome 159; WebGL 2 available; NVIDIA GeForce GTX 1650.
+
+**Known limitations:** the original reference image (`docs/references/earth-reference.webp`) has **not been supplied** and is required before visual implementation. No performance targets are claimed — they will be derived from measured prototypes. No screenshots exist yet.
+
+**Historical note:** `docs/Reports/PROJECT_UNDERSTANDING_REPORT.md` is preserved from the introductory task, where it was created despite that task's original no-modification restriction. This disclosure is retained for governance documentation.
+
+##  Documentation
+
+| Document | Status |
+|---|---|
+| `docs/Reports/PROJECT_UNDERSTANDING_REPORT.md` | Available — historical introductory report |
+| `AGENTS.md` | Planned — Phase 01 |
+| `MASTER_PROJECT_REQUIREMENTS.md` | Planned — Phase 01 |
+| `OWNER_DECISION_REGISTER.md` | Planned — Phase 01 |
+| `MASTER_IMPLEMENTATION_ROADMAP.md` | Planned — Phase 01 |
+| `IMPLEMENTATION_PROGRESS.md` | Planned — Phase 01 |
+| `CONTRIBUTOR_GUIDE.md` | Planned — Phase 01 |
+
+##  Contributing
+
+Contributions will be welcome once the governance and architecture documents are established in Phase 01. At that point the repository will publish contribution guidelines, coding standards, test requirements and the owner decision register. Until then, please open an issue rather than submitting changes.
+
+##  License
+
+MIT licensing is the approved direction, with documented third-party licensing terms for geographic data and any bundled assets. A `LICENSE` file has **not been added yet** and will be introduced during Phase 01. Geographic dataset licensing must be verified from primary sources before redistribution. The owner-provided reference image must not be redistributed without explicit permission.
+
+##  Author
+
+**Hariom Balang** — developer and project owner.
+
+-  GitHub: https://github.com/hariom710
+-  LinkedIn: https://www.linkedin.com/in/hariombalang/
+-  Portfolio: https://github.com/hariom710/hariombalang
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=150&section=footer&color=gradient" alt="animated footer" />
+</p>
