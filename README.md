@@ -23,12 +23,12 @@
     <img src="https://img.shields.io/badge/LinkedIn-Hariom%20Balang-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="linkedin" />
   </a>
   <img src="https://img.shields.io/badge/License-MIT%20planned-22D3EE?style=for-the-badge" alt="license planned" />
-  <img src="https://img.shields.io/badge/Status-Phase%20000B-8B5CF6?style=for-the-badge" alt="development status" />
+  <img src="https://img.shields.io/badge/Status-Phase%2000C-8B5CF6?style=for-the-badge" alt="development status" />
 </p>
 
 ---
 
-> **Project status:** Early development. The repository currently contains documentation only — **no installable package, no globe implementation and no screenshots exist yet**. Everything described as a feature below is **planned**, not delivered. See [Development Progress](#-development-progress) for the verified state.
+> **Project status:** Early development. The repository currently contains documentation only — **no installable package, no globe implementation and no screenshots exist yet**. Everything described as a feature below is **planned**, not delivered. See [Development Progress](#development-progress) for the verified state.
 
 ---
 
@@ -39,6 +39,18 @@
 The library is being built as an **independent reusable package**, not as a component tightly coupled to any one website. Its first intended consumer is the [Hariom Balang portfolio](https://github.com/hariom710/hariombalang) — but only after the library is complete, tested and explicitly approved. The portfolio is **not modified** during library development.
 
 No static image, GIF, prerecorded video, rotating flat image or simple texture globe will be used. The result must be an actual WebGL 2 real-time 3D visualization.
+
+##  Product Vision
+
+The intended result is a premium futuristic digital Earth suitable for a high-end developer portfolio:
+
+-  **Ocean** — a genuine dark spherical foundation (`#070A13` proposed) with correct depth testing and no rear-side leakage.
+-  **Continents** — thousands of illuminated particles following real coastlines and major islands, including Antarctica, in a cyan / blue / purple / magenta gradient with a pale highlight (`#22D3EE`, `#3B82F6`, `#8B5CF6`, `#EC4899`, `#F5D0FE` proposed starting values).
+-  **Network** — bright glowing nodes on and slightly above the surface, interconnected by triangular and polygonal structures with both surface-following and elevated arc connections.
+-  **Motion** — animated data transmission along real connections, traveling light particles with trails, pulsating nodes, atmospheric glow and smooth continuous rotation.
+-  **Presentation** — strong three-dimensional depth, transparent surrounding background, and support from small embedded containers to full-screen rendering.
+
+All values above are proposed starting points, not final choices. Colors, particle density and proportions must be refined against the owner-provided reference image before visual implementation. This entire section is **planned**, not yet rendered.
 
 ##  Planned Features
 
@@ -135,6 +147,33 @@ export default function EarthSection() {
 | `camera`, `controls` | Framing, zoom limits, damping, input behavior |
 | `quality`, `customNetworkData` | Presets and consumer-supplied network data |
 
+##  Integration Direction
+
+| Consumer | Planned entry point | Notes |
+|---|---|---|
+| Vanilla TypeScript / JavaScript | Core entry point (`digital-network-earth`) | Framework-independent; consumers own renderer and lifecycle when using scene injection |
+| React standalone | `digital-network-earth/react` — `<DigitalEarth />` | Owns its renderer; no nested Canvas |
+| Existing React Three Fiber scene | Scene-only adapter | Uses the existing Canvas, camera and scene; no second WebGL context |
+| Next.js client components | React adapter behind a client boundary | Planned; to be verified during the integration phase |
+
+React is an integration layer, not a mandatory dependency of the core. Entry points and import paths above are **planned**, not published.
+
+##  Future Portfolio Integration
+
+The first intended consumer is the existing [Hariom Balang portfolio](https://github.com/hariom710/hariombalang). Integration must preserve its layout, technology balls, animated stars, typewriter effects, rotating borders, responsive behavior and existing Earth component until the owner explicitly approves replacement. The approved direction is to place the new Earth into the portfolio's **existing Canvas** — avoiding duplicate Three.js copies, extra WebGL contexts, nested Canvas instances and added startup latency. No portfolio files are modified during library development; integration occurs only in the separately approved Phase 21.
+
+##  Performance Philosophy
+
+Visual quality and performance are both essential. Performance will come from rendering architecture, not by removing required animations or lowering default visual quality.
+
+-  GPU-based animation driven by a single shared time uniform — no per-particle JavaScript timers
+-  Batched draw calls, shared materials, BufferGeometry, Points and InstancedMesh
+-  Compact typed arrays, deterministic generation and cached preprocessed geographic data
+-  Efficient shaders; full-screen post-processing only with measured justification
+-  Appropriate device-pixel-ratio configuration and explicit disposal of owned resources
+-  **No universal 60 FPS claim** — targets will be set from measured prototypes on real hardware and browsers
+-  No automatic quality downgrade solely for mobile screen width; explicit `prefers-reduced-motion` preferences are respected
+
 ##  Installation
 
 **Not available yet.** The repository does not currently contain a `package.json`, published package or verified install command. Installation, peer-dependency and integration instructions will be added here only after the packaging phase is implemented and verified with `npm pack` and independent example applications. Do not attempt to install this project from npm.
@@ -144,7 +183,8 @@ export default function EarthSection() {
 | Phase | Scope | Status |
 |---|---|---|
 | 00 | Repository discovery, environment validation, reference inspection | Complete |
-| 00B | Repository reconciliation, owner decision closure, README | Complete with limitations |
+| 00B | Repository reconciliation, owner decision closure, initial README and commit | Complete with limitations |
+| 00C | README refinement, workflow decision acknowledgment, repository closure | In progress — this phase |
 | 01 | Master requirements, architecture, documentation and governance | Not started |
 | 02–21 | Infrastructure → verification → approved integration | Planned |
 
@@ -152,13 +192,15 @@ export default function EarthSection() {
 
 **Known limitations:** the original reference image (`docs/references/earth-reference.webp`) has **not been supplied** and is required before visual implementation. No performance targets are claimed — they will be derived from measured prototypes. No screenshots exist yet.
 
-**Historical note:** `docs/Reports/PROJECT_UNDERSTANDING_REPORT.md` is preserved from the introductory task, where it was created despite that task's original no-modification restriction. This disclosure is retained for governance documentation.
+**Workflow note:** all owner decisions D-01 through D-13 are approved, including D-12 (commit and push verified phase changes to `origin main`) and D-13 (maintain this README using the portfolio design reference after every phase).
+
+**Historical note:** [PROJECT_UNDERSTANDING_REPORT.md](docs/Reports/PROJECT_UNDERSTANDING_REPORT.md) is preserved from the introductory task, where it was created despite that task's original no-modification restriction. This disclosure is retained for governance documentation.
 
 ##  Documentation
 
 | Document | Status |
 |---|---|
-| `docs/Reports/PROJECT_UNDERSTANDING_REPORT.md` | Available — historical introductory report |
+| [PROJECT_UNDERSTANDING_REPORT.md](docs/Reports/PROJECT_UNDERSTANDING_REPORT.md) | Available — historical introductory report |
 | `AGENTS.md` | Planned — Phase 01 |
 | `MASTER_PROJECT_REQUIREMENTS.md` | Planned — Phase 01 |
 | `OWNER_DECISION_REGISTER.md` | Planned — Phase 01 |
