@@ -1,0 +1,70 @@
+# PERFORMANCE_MASTER_SPECIFICATION.md
+
+Performance engineering strategy. No measurements have been taken; no numeric budgets are final. GTX 1650 is one measured baseline, not proof of universal performance. No universal 60 FPS guarantee.
+
+## Priority order
+
+1. Preserve visual fidelity.
+2. Preserve required animations.
+3. Reduce initialization latency.
+4. Maintain smooth frame delivery.
+5. Minimize CPU overhead.
+6. Minimize GPU overhead.
+7. Minimize allocation and memory growth.
+8. Ensure reliable disposal.
+
+## Measurement plan
+
+| Metric | Method | When |
+|---|---|---|
+| Cold initialization | Perf timer from module import to first frame | Phase 15 |
+| Warm initialization | Repeat after cached assets | Phase 15 |
+| First rendered frame | Timestamp of first draw | Phase 15 |
+| First interactive frame | Input-ready timestamp | Phase 15 |
+| Average frame time | RAF sampling over fixed scenario | Phase 15 |
+| Frame-time percentiles | p50/p95/p99 | Phase 15 |
+| Frame drops | Count beyond budget threshold | Phase 15 |
+| CPU utilization | Profiler | Phase 15 |
+| GPU utilization | Vendor tools where available | Phase 15 |
+| Draw calls | Renderer info | Each rendering phase |
+| Triangles / points | Renderer info | Each rendering phase |
+| GPU resource counts | Geometry/material/texture counts | Phase 15 |
+| JS heap | `performance.memory` / profiler | Phase 15 |
+| Package and gzip size | Build output | Phase 17 |
+| Geographic asset size | File measurement | Phase 03/17 |
+| Memory after disposal | Heap comparison | Phase 15 |
+| Multiple instances | Benchmark N instances | Phase 15 |
+| Context recovery | Recovery timing | Phase 13 |
+
+## Quality presets
+
+| Preset | Intended use | Selection |
+|---|---|---|
+| low | Constrained embedded containers | Explicit consumer choice |
+| balanced | Default | Library default, measured |
+| high | Full-screen desktop | Explicit consumer choice |
+| ultra | High-fidelity showcase / capture | Explicit consumer choice |
+| custom | Per-property overrides | Consumer config |
+
+Quality is never selected automatically from viewport width. Reduced-motion preference may reduce decorative motion but does not silently downgrade visual quality (AR-14).
+
+## Optimization techniques
+
+- Single clock and one frame loop per instance.
+- BufferGeometry, typed arrays, packed attributes.
+- Points for land/particles; InstancedMesh for nodes where justified.
+- Batched connections and ribbons; avoid native-line-width dependence.
+- Shader-side animation; uniforms updated once per frame.
+- Shared geometries/materials; avoid per-frame creation.
+- Cached deterministic geography; offline assets.
+- Device pixel ratio controlled by adapter.
+- Strict disposal of library-owned resources.
+- Deferred heavy initialization in host integrations where appropriate.
+
+## Prohibited shortcuts
+
+Removing required animations, lowering default density solely for mobile, replacing real-time rendering with static assets, unsupported FPS claims, unmeasured post-processing, per-particle timers, per-frame React state updates, geometry reconstruction per frame.
+
+## Budget establishment
+
+After Phase 14, measure on the documented GTX 1650/Chrome environment and at least one mid-tier mobile device. Record numeric budgets in an updated version of this document during Phase 15. Until then all budgets are provisional and unmeasured.

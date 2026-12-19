@@ -1,0 +1,138 @@
+# TEST_CASE_REGISTER.md
+
+Stable test cases. All are **NOT RUN** until executed and evidenced in a phase report. Requirement IDs: `docs/MASTER_PROJECT_REQUIREMENTS.md`. Feature IDs: `docs/MASTER_FEATURE_REGISTER.md`. Animation IDs: `docs/ANIMATION_MASTER_SPECIFICATION.md`.
+
+## Geography and coordinates
+
+| ID | Test | Req | Feature | Phase | Status |
+|---|---|---|---|---|---|
+| TC-001 | Longitude normalization at boundaries and antimeridian | GR-04 | F-004, F-013 | 03 | NOT RUN |
+| TC-002 | Latitude validation and pole handling | GR-04 | F-020 | 03 | NOT RUN |
+| TC-003 | lon/lat to vector conversion consistency | GR-04 | F-018 | 03 | NOT RUN |
+| TC-004 | Great-circle interpolation correctness | GR-04, NR-06 | F-032 | 03 | NOT RUN |
+| TC-005 | Polygon and multipolygon parsing | GR-03 | F-009 | 03 | NOT RUN |
+| TC-006 | Polygon hole handling | GR-03 | F-009 | 03 | NOT RUN |
+| TC-007 | Antimeridian-crossing split | GR-05 | F-013 | 03 | NOT RUN |
+| TC-008 | Land containment point test | GR-09 | F-009 | 03 | NOT RUN |
+| TC-009 | Deterministic sampling reproducibility | GR-07 | F-014 | 03 | NOT RUN |
+| TC-010 | Latitude-density distribution check | GR-08 | F-019 | 03 | NOT RUN |
+| TC-011 | Island inclusion regression | GR-06 | F-011 | 03 | NOT RUN |
+| TC-012 | Polar inclusion regression | GR-06 | F-012 | 03 | NOT RUN |
+| TC-013 | Rebuild hash reproducibility | GR-11 | F-014 | 03 | NOT RUN |
+| TC-014 | Asset checksum verification | GR-10 | F-014 | 03 | NOT RUN |
+| TC-015 | No invented-shape review | GR-12 | F-009 | 03 | NOT RUN |
+| TC-016 | Source/license evidence recorded | GR-02, SR-10 | F-009 | 03 | NOT RUN |
+| TC-017 | Coordinate round-trip precision | GR-04 | F-018 | 03 | NOT RUN |
+| TC-018 | Bulk coordinate input validation | GR-04, SR-05 | F-020 | 03 | NOT RUN |
+| TC-019 | Geographic asset size measurement | PR-03 | F-014 | 03 | NOT RUN |
+| TC-020 | Offline asset load | SR-02 | F-014 | 03 | NOT RUN |
+
+## Configuration
+
+| ID | Test | Req | Feature | Phase | Status |
+|---|---|---|---|---|---|
+| TC-021 | Default config export | FR-08 | F-079 | 11 | NOT RUN |
+| TC-022 | Partial config merge | FR-04 | F-073 | 11 | NOT RUN |
+| TC-023 | Numeric range validation | FR-09 | F-078 | 11 | NOT RUN |
+| TC-024 | Coordinate validation in config | GR-04 | F-078 | 11 | NOT RUN |
+| TC-025 | Enum and color validation | FR-09 | F-078 | 11 | NOT RUN |
+| TC-026 | Unknown property handling | FR-09 | F-081 | 11 | NOT RUN |
+| TC-027 | Count limit enforcement | SR-06 | F-078 | 11 | NOT RUN |
+| TC-028 | Runtime update without rebuild | FR-05 | F-074 | 12 | NOT RUN |
+| TC-029 | Preset export and application | FR-08 | F-058…F-060 | 12 | NOT RUN |
+| TC-030 | Config reset | FR-05 | F-080 | 12 | NOT RUN |
+
+## Animation (A-01…A-18 mapping)
+
+| ID | Animation ID | Test | Req | Phase | Status |
+|---|---|---|---|---|---|
+| TC-031 | A-01 | Continuous time-based rotation | AR-01 | 10 | NOT RUN |
+| TC-032 | A-02 | Speed change continuity | AR-02 | 10 | NOT RUN |
+| TC-033 | A-03 | Direction change continuity | AR-03 | 10 | NOT RUN |
+| TC-034 | A-04 | Node pulse timing | AR-04 | 06 | NOT RUN |
+| TC-035 | A-05 | Node glow variation | VR-04 | 06 | NOT RUN |
+| TC-036 | A-06 | Decorative node determinism | AR-05 | 06 | NOT RUN |
+| TC-037 | A-07 | Connection intensity animation | AR-06 | 07 | NOT RUN |
+| TC-038 | A-08 | Connection glow animation | AR-06 | 07 | NOT RUN |
+| TC-039 | A-09 | Particle path following | AR-07 | 08 | NOT RUN |
+| TC-040 | A-10 | Trail rendering | AR-08 | 08 | NOT RUN |
+| TC-041 | A-11 | Atmosphere animation toggle | VR-07 | 09 | NOT RUN |
+| TC-042 | A-12 | Continent twinkle toggle | AR-09 | 12 | NOT RUN |
+| TC-043 | A-13 | Mouse drag rotation | AR-10 | 10 | NOT RUN |
+| TC-044 | A-14 | Touch drag rotation | AR-10 | 10 | NOT RUN |
+| TC-045 | A-15 | Rotation damping | AR-10 | 10 | NOT RUN |
+| TC-046 | A-16 | Auto-rotation resumption | AR-11 | 10 | NOT RUN |
+| TC-047 | A-17 | Camera reset | AR-13 | 10 | NOT RUN |
+| TC-048 | A-18 | Pause/resume phase continuity | AR-12 | 10 | NOT RUN |
+
+## Network
+
+| ID | Test | Req | Feature | Phase | Status |
+|---|---|---|---|---|---|
+| TC-049 | Degree bound enforcement | NR-04 | F-041 | 07 | NOT RUN |
+| TC-050 | Total connection bound | PR-04 | F-041 | 07 | NOT RUN |
+| TC-051 | Deterministic topology | GR-07 | F-029 | 07 | NOT RUN |
+| TC-052 | Triangle topology | NR-05 | F-034 | 07 | NOT RUN |
+| TC-053 | Polygon topology | NR-05 | F-035 | 07 | NOT RUN |
+| TC-054 | Elevated arc geometry | NR-06 | F-033 | 07 | NOT RUN |
+| TC-055 | Surface path geometry | NR-06 | F-032 | 07 | NOT RUN |
+| TC-056 | Antipodal endpoint handling | NR-08 | F-032 | 07 | NOT RUN |
+| TC-057 | Duplicate endpoint handling | NR-08 | F-032 | 07 | NOT RUN |
+| TC-058 | Invalid node reference rejection | NR-08, SR-05 | F-030 | 07 | NOT RUN |
+| TC-059 | Moving endpoint synchronization | NR-07 | F-040, F-050 | 07 | NOT RUN |
+| TC-060 | Custom topology validation | NR-09 | F-039 | 12 | NOT RUN |
+
+## Integration and browser
+
+| ID | Test | Req | Feature | Phase | Status |
+|---|---|---|---|---|---|
+| TC-061 | Core engine initialization with injected scene | IR-06 | F-086 | 11 | NOT RUN |
+| TC-062 | Standalone renderer creation | FR-02 | F-084 | 11 | NOT RUN |
+| TC-063 | No nested Canvas assertion | IR-04 | F-085 | 11 | NOT RUN |
+| TC-064 | Multiple independent instances | FR-07 | F-008 | 11 | NOT RUN |
+| TC-065 | Vanilla TS example type check | IR-02 | F-083 | 17 | NOT RUN |
+| TC-066 | React standalone integration | IR-03 | F-084 | 14 | NOT RUN |
+| TC-067 | Next.js client build | IR-05 | F-087 | 17 | NOT RUN |
+| TC-068 | Actual frame-change detection | TR-03 | F-001 | 18 | NOT RUN |
+| TC-069 | Console error monitoring | TR-03 | F-001 | 18 | NOT RUN |
+| TC-070 | Alpha channel / transparency | VR-08 | F-006 | 18 | NOT RUN |
+
+## Responsive and visual
+
+| ID | Test | Req | Feature | Phase | Status |
+|---|---|---|---|---|---|
+| TC-071 | Responsive matrix 320–3840px | TR-04 | F-091 | 13 | NOT RUN |
+| TC-072 | Portrait and landscape | TR-04 | F-091 | 13 | NOT RUN |
+| TC-073 | Embedded small container | IR-09 | F-091 | 13 | NOT RUN |
+| TC-074 | Live resize preserves animation state | IR-09 | F-091 | 13 | NOT RUN |
+| TC-075 | High DPR rendering | PR-12 | F-091 | 13 | NOT RUN |
+| TC-076 | Deterministic visual regression capture | TR-05 | F-093 | 14 | NOT RUN |
+| TC-077 | Rotation visual review | VR-09 | F-001 | 18 | NOT RUN |
+| TC-078 | Interaction visual review | VR-09 | F-063 | 18 | NOT RUN |
+| TC-079 | Reduced-motion behavior | AR-14 | F-092 | 13 | NOT RUN |
+| TC-080 | Owner visual acceptance gate | TR-06 | F-058 | 19 | NOT RUN |
+
+## Lifecycle, security and packaging
+
+| ID | Test | Req | Feature | Phase | Status |
+|---|---|---|---|---|---|
+| TC-081 | Resource disposal | FR-06 | F-089 | 11 | NOT RUN |
+| TC-082 | WebGL context loss/restoration | IR-10, SR-07 | F-090 | 13 | NOT RUN |
+| TC-083 | WebGL init failure reporting | SR-07 | F-090 | 13 | NOT RUN |
+| TC-084 | No telemetry / offline operation | SR-01, SR-02 | F-082 | 16 | NOT RUN |
+| TC-085 | No runtime code evaluation | SR-03 | F-082 | 16 | NOT RUN |
+| TC-086 | Dependency audit | SR-08 | F-099 | 16 | NOT RUN |
+| TC-087 | Secret scan | SR-09 | F-099 | 16 | NOT RUN |
+| TC-088 | Draw-call measurement | PR-01 | F-042 | 15 | NOT RUN |
+| TC-089 | Heap after disposal | PR-10 | F-089 | 15 | NOT RUN |
+| TC-090 | npm pack inspection | DR-07 | F-099 | 17 | NOT RUN |
+| TC-091 | Independent vanilla install | DR-09 | F-100 | 17 | NOT RUN |
+| TC-092 | Independent React install | DR-09 | F-100 | 17 | NOT RUN |
+| TC-093 | Three.js single-instance verification | IR-07 | F-099 | 17 | NOT RUN |
+| TC-094 | Declaration type check | DR-01 | F-083 | 17 | NOT RUN |
+| TC-095 | Cold/warm initialization timing | PR-05 | F-001 | 15 | NOT RUN |
+| TC-096 | Frame-time percentiles | PR-06 | F-001 | 15 | NOT RUN |
+| TC-097 | Quality preset enforcement | PR-07 | F-077 | 12 | NOT RUN |
+| TC-098 | No mobile-width downgrade | PR-08 | F-077 | 13 | NOT RUN |
+| TC-099 | Multiple-instance benchmark | PR-11 | F-008 | 15 | NOT RUN |
+| TC-100 | Publication approval gate | DR-10 | F-099 | 20 | NOT RUN |

@@ -1,0 +1,20 @@
+# ISSUE_REGISTER.md
+
+Known issues, limitations and historical disclosures. Resolved historical items remain recorded for governance transparency.
+
+| ID | Issue | Severity | Impact | Affected phase | Resolution criteria | Status |
+|---|---|---|---|---|---|---|
+| I-001 | Original reference image missing (`docs/references/earth-reference.webp`) | High | Blocks all visual implementation and owner visual acceptance (D-02) | 04–19, 21 | Owner supplies original image; path verified; visual requirements confirmed | ACTIVE |
+| I-002 | Natural Earth primary-source license not verified | High | Cannot legally confirm redistribution before bundling | 03, 17 | Primary-source evidence recorded in ASSET_AND_LICENSE_REGISTER | ACTIVE |
+| I-003 | npm package-name availability unverified | Medium | proposed name may be unavailable (D-06) | 17 | Registry check; scoped-name decision if needed | ACTIVE |
+| I-004 | Hardware-accelerated WebGL rendering not yet verified in browser context | Medium | Headless check only; real GPU path unconfirmed | 04+ | Browser WebGL2 + GPU renderer check on target hardware | ACTIVE |
+| I-005 | Performance measurements not yet taken | Medium | No numeric budgets can be claimed | 15 | Benchmarks recorded per PERFORMANCE spec | ACTIVE |
+| I-006 | Exact portfolio WebGL context inventory incomplete | Low | Multiple-context limit risk at integration | 21 | Count Ball/Computers/Stars/Earth Canvases before integration | ACTIVE |
+| I-007 | Historical introductory report created despite explicit no-modification instruction | Low (historical) | Governance transparency | 00 onward | Preserved report + disclosure in README/report and this register | RESOLVED — disclosed |
+| I-008 | Phase 00B report initially stated no commits existed | Low (historical) | Documentation accuracy | 00B → 01 | Authoritative Git history (2 commits) used; reconciliation recorded in PHASE_01_REPORT | RESOLVED — reconciled |
+| I-009 | Web search unavailable (HTTP 402) in Phase 00 | Low (historical) | Limited primary-source research | 00 | Registry metadata via `npm view` used; source verification deferred | RESOLVED — workaround recorded |
+| I-010 | `gh` CLI unavailable | Low | Deployment checks use public GitHub API | 01+ | API check performed; no deployment trigger found | WORKAROUND |
+
+## Notes
+
+Active issues block only the phases listed. I-001 explicitly does not block Phase 02 or nonvisual Phase 03 work. No issue is marked resolved without recorded evidence.

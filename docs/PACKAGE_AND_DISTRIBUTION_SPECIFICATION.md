@@ -1,0 +1,56 @@
+# PACKAGE_AND_DISTRIBUTION_SPECIFICATION.md
+
+Future npm package design. No package.json, publication or name reservation in Phase 01.
+
+## Naming
+
+Proposed name: `digital-network-earth` (D-06, subject to availability, **unverified**). If unavailable, evaluate a scoped name with owner approval before Phase 17. Do not reserve or publish during Phase 01.
+
+## Distribution format
+
+- ESM only; TypeScript declarations generated from source.
+- `exports` map with two entry points:
+
+```json
+{
+  ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+  "./react": { "types": "./dist/react.d.ts", "import": "./dist/react.js" }
+}
+```
+
+- Core entry: engine, config, geography, types, presets.
+- React entry: standalone and scene-only adapters.
+- Three.js externalized; never bundled as a duplicate.
+- React/Drei/R3F are optional peers required only by the React entry.
+- `"sideEffects": false` where safe to preserve tree-shaking.
+- Inline GLSL as string constants or bundled static assets; no runtime fetches.
+
+## Peer dependencies (to validate in Phase 02)
+
+| Package | Role | Required for |
+|---|---|---|
+| `three` | Rendering | All consumers |
+| `react`, `react-dom` | React runtime | React entry only |
+| `@react-three/fiber` | R3F adapter | Scene-only adapter |
+| `@react-three/drei` | Optional helpers | Only where justified |
+
+Vanilla consumers must be able to install the core without React dependencies being mandatory.
+
+## Included files
+
+Allowlist: `dist/`, bundled geographic assets, `README.md`, `LICENSE`, declaration files, changelog (once created). Exclude source maps if not desired, tests, fixtures, reports and development configs.
+
+## Verification
+
+1. `npm pack` and inspect archive contents.
+2. Install into independent vanilla TS example.
+3. Install into independent React example.
+4. Install into independent Next.js client-component example.
+5. Verify single Three.js instance in dependency tree.
+6. Verify no runtime downloads.
+7. Verify declarations resolve and types check.
+8. Measure package and gzip size.
+
+## Versioning and release
+
+Semantic versioning after first approved publication. Changelog and release notes maintained per release. Compatibility matrix documents Three.js/React/R3F versions tested. Phase 20 publication and any GitHub release or tag require explicit owner approval. No deployment in Phase 01.

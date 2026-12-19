@@ -22,13 +22,13 @@
   <a href="https://www.linkedin.com/in/hariombalang/">
     <img src="https://img.shields.io/badge/LinkedIn-Hariom%20Balang-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="linkedin" />
   </a>
-  <img src="https://img.shields.io/badge/License-MIT%20planned-22D3EE?style=for-the-badge" alt="license planned" />
-  <img src="https://img.shields.io/badge/Status-Phase%2000C-8B5CF6?style=for-the-badge" alt="development status" />
+  <img src="https://img.shields.io/badge/License-MIT-22D3EE?style=for-the-badge" alt="MIT license" />
+  <img src="https://img.shields.io/badge/Status-Phase%2001-8B5CF6?style=for-the-badge" alt="development status" />
 </p>
 
 ---
 
-> **Project status:** Early development. The repository currently contains documentation only — **no installable package, no globe implementation and no screenshots exist yet**. Everything described as a feature below is **planned**, not delivered. See [Development Progress](#development-progress) for the verified state.
+> **Project status:** Phase 01 complete — master requirements, architecture, governance, registers and MIT license are in place. There is **no installable package, no globe implementation and no screenshots yet**. Every feature below remains **planned**, not delivered. See [Development Progress](#development-progress) and [Documentation](#documentation) for verified state.
 
 ---
 
@@ -115,7 +115,7 @@ The framework-independent core is organized into coordinated rendering layers, a
 | 5 — Data transmission | GPU-interpolated luminous particles following actual curved paths, with trails |
 | 6 — Atmosphere | Fresnel shader shell, additive glow, no mandatory post-processing |
 
-Consumers will be able to use the core in their own Three.js scene, mount a standalone adapter, or render a scene-only adapter inside an existing React Three Fiber Canvas. Three.js will be externalized from the distributed bundle to avoid duplicate copies.
+Consumers will be able to use the core in their own Three.js scene, mount a standalone adapter, or render a scene-only adapter inside an existing React Three Fiber Canvas. Three.js will be externalized from the distributed bundle to avoid duplicate copies. Full module responsibilities, ownership boundaries and flows are specified in [ARCHITECTURE_MASTER_SPECIFICATION.md](docs/ARCHITECTURE_MASTER_SPECIFICATION.md).
 
 ##  Public API Direction
 
@@ -184,13 +184,15 @@ Visual quality and performance are both essential. Performance will come from re
 |---|---|---|
 | 00 | Repository discovery, environment validation, reference inspection | Complete |
 | 00B | Repository reconciliation, owner decision closure, initial README and commit | Complete with limitations |
-| 00C | README refinement, workflow decision acknowledgment, repository closure | In progress — this phase |
-| 01 | Master requirements, architecture, documentation and governance | Not started |
+| 00C | README refinement, workflow decision acknowledgment, repository closure | Complete |
+| 01 | Master requirements, architecture, documentation and governance | Complete with limitations |
 | 02–21 | Infrastructure → verification → approved integration | Planned |
+
+**Verified ID counts:** 112 requirements, 100 features, 100 test cases, 18 animations, 13 approved owner decisions. See [IMPLEMENTATION_PROGRESS.md](docs/IMPLEMENTATION_PROGRESS.md).
 
 **Verified environment baseline:** Windows 11; Node.js v22.21.1; npm 11.11.0; Git 2.51.0; TypeScript 5.9.3; Python 3.13.0; Chrome 159; WebGL 2 available; NVIDIA GeForce GTX 1650.
 
-**Known limitations:** the original reference image (`docs/references/earth-reference.webp`) has **not been supplied** and is required before visual implementation. No performance targets are claimed — they will be derived from measured prototypes. No screenshots exist yet.
+**Known limitations:** the original reference image (`docs/references/earth-reference.webp`) has **not been supplied** and is required before visual implementation. Natural Earth license evidence, npm name availability, real-GPU rendering checks and performance measurements are also pending. No performance targets are claimed and no screenshots exist yet. Active items are tracked in [ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md).
 
 **Workflow note:** all owner decisions D-01 through D-13 are approved, including D-12 (commit and push verified phase changes to `origin main`) and D-13 (maintain this README using the portfolio design reference after every phase).
 
@@ -200,21 +202,38 @@ Visual quality and performance are both essential. Performance will come from re
 
 | Document | Status |
 |---|---|
+| [AGENTS.md](AGENTS.md) | Available — permanent AI development governance |
+| [MASTER_PROJECT_REQUIREMENTS.md](docs/MASTER_PROJECT_REQUIREMENTS.md) | Available — 112 testable requirements |
+| [MASTER_FEATURE_REGISTER.md](docs/MASTER_FEATURE_REGISTER.md) | Available — 100 features |
+| [MASTER_IMPLEMENTATION_ROADMAP.md](docs/MASTER_IMPLEMENTATION_ROADMAP.md) | Available — Phases 00–21 |
+| [ARCHITECTURE_MASTER_SPECIFICATION.md](docs/ARCHITECTURE_MASTER_SPECIFICATION.md) | Available — module and ownership design |
+| [VISUAL_MASTER_SPECIFICATION.md](docs/VISUAL_MASTER_SPECIFICATION.md) | Available — provisional visual requirements |
+| [GEOGRAPHIC_DATA_SPECIFICATION.md](docs/GEOGRAPHIC_DATA_SPECIFICATION.md) | Available — Natural Earth pipeline |
+| [RENDERING_MASTER_SPECIFICATION.md](docs/RENDERING_MASTER_SPECIFICATION.md) | Available — six rendering layers |
+| [ANIMATION_MASTER_SPECIFICATION.md](docs/ANIMATION_MASTER_SPECIFICATION.md) | Available — 18 animation IDs |
+| [NETWORK_SYSTEM_SPECIFICATION.md](docs/NETWORK_SYSTEM_SPECIFICATION.md) | Available — nodes, topology, paths |
+| [PUBLIC_API_SPECIFICATION.md](docs/PUBLIC_API_SPECIFICATION.md) | Available — proposed API (not implemented) |
+| [PERFORMANCE_MASTER_SPECIFICATION.md](docs/PERFORMANCE_MASTER_SPECIFICATION.md) | Available — measurement strategy |
+| [TESTING_MASTER_SPECIFICATION.md](docs/TESTING_MASTER_SPECIFICATION.md) | Available — testing strategy |
+| [SECURITY_MASTER_SPECIFICATION.md](docs/SECURITY_MASTER_SPECIFICATION.md) | Available — privacy and security |
+| [PACKAGE_AND_DISTRIBUTION_SPECIFICATION.md](docs/PACKAGE_AND_DISTRIBUTION_SPECIFICATION.md) | Available — future npm package |
+| [ASSET_AND_LICENSE_REGISTER.md](docs/ASSET_AND_LICENSE_REGISTER.md) | Available — asset provenance |
+| [OWNER_DECISION_REGISTER.md](docs/OWNER_DECISION_REGISTER.md) | Available — D-01…D-13 approved |
+| [ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md) | Available — active and historical issues |
+| [TEST_CASE_REGISTER.md](docs/TEST_CASE_REGISTER.md) | Available — 100 test cases (NOT RUN) |
+| [IMPLEMENTATION_PROGRESS.md](docs/IMPLEMENTATION_PROGRESS.md) | Available — actual progress |
+| [INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md) | Available — integration patterns |
+| [CONTRIBUTOR_GUIDE.md](docs/CONTRIBUTOR_GUIDE.md) | Available — contribution workflow |
 | [PROJECT_UNDERSTANDING_REPORT.md](docs/Reports/PROJECT_UNDERSTANDING_REPORT.md) | Available — historical introductory report |
-| `AGENTS.md` | Planned — Phase 01 |
-| `MASTER_PROJECT_REQUIREMENTS.md` | Planned — Phase 01 |
-| `OWNER_DECISION_REGISTER.md` | Planned — Phase 01 |
-| `MASTER_IMPLEMENTATION_ROADMAP.md` | Planned — Phase 01 |
-| `IMPLEMENTATION_PROGRESS.md` | Planned — Phase 01 |
-| `CONTRIBUTOR_GUIDE.md` | Planned — Phase 01 |
+| [PHASE_01_REPORT.md](docs/Reports/PHASE_01_REPORT.md) | Available — Phase 01 report |
 
 ##  Contributing
 
-Contributions will be welcome once the governance and architecture documents are established in Phase 01. At that point the repository will publish contribution guidelines, coding standards, test requirements and the owner decision register. Until then, please open an issue rather than submitting changes.
+Contributions are governed by [CONTRIBUTOR_GUIDE.md](docs/CONTRIBUTOR_GUIDE.md), including phase-based workflow, coding and shader conventions, testing and owner approval boundaries. No implementation phase is open yet; please open an issue rather than submitting code.
 
 ##  License
 
-MIT licensing is the approved direction, with documented third-party licensing terms for geographic data and any bundled assets. A `LICENSE` file has **not been added yet** and will be introduced during Phase 01. Geographic dataset licensing must be verified from primary sources before redistribution. The owner-provided reference image must not be redistributed without explicit permission.
+The project is licensed under the [MIT License](LICENSE). Third-party geographic data and assets are documented separately in [ASSET_AND_LICENSE_REGISTER.md](docs/ASSET_AND_LICENSE_REGISTER.md); MIT does not automatically apply to them. Geographic dataset licensing must be verified from primary sources before redistribution. The owner-provided reference image must not be redistributed without explicit permission.
 
 ##  Author
 
