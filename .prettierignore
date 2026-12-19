@@ -1,0 +1,10 @@
+node_modules/
+**/*.md
+dist/
+dist-demo/
+coverage/
+test-results/
+playwright-report/
+package-lock.json
+assets/geography/download/
+assets/geography/source/

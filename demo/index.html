@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Network Earth — Development Smoke Page</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #070a13;
+        color: #e2e8f0;
+        font-family: system-ui, sans-serif;
+      }
+      main {
+        text-align: center;
+        padding: 2rem;
+      }
+      h1 {
+        color: #22d3ee;
+        font-size: 1.6rem;
+      }
+      p {
+        color: #94a3b8;
+      }
+      code {
+        color: #f5d0fe;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Digital Network Earth</h1>
+      <p>Development smoke page — no globe renderer exists yet.</p>
+      <p>Core version: <code id="version">loading…</code></p>
+      <p>Geography module loaded: <code id="geo-status">pending</code></p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
