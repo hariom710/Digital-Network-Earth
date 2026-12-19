@@ -106,6 +106,7 @@ test("captures individual rendering layers", async ({ page }) => {
 });
 
 test("captures alternate globe viewpoints", async ({ page }) => {
+  test.setTimeout(60_000);
   for (const view of ["front", "side", "top", "back"] as const) {
     await page.goto(`/?time=2&dpr=1&view=${view}`);
     await waitForFrames(page);
@@ -114,6 +115,7 @@ test("captures alternate globe viewpoints", async ({ page }) => {
 });
 
 test("rendered output changes with animation time", async ({ page }) => {
+  test.setTimeout(60_000);
   await page.goto("/?time=1&dpr=1");
   await waitForFrames(page);
   const first = await page.locator("canvas").screenshot();
