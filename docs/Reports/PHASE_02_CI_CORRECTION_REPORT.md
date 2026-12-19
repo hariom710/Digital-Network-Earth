@@ -44,4 +44,4 @@ Portfolio unchanged at `5024e828d736de4860b78053aaad60b1420c5c78`. CI remains ve
 
 ## 25–35. Git and remote verification
 
-Commit messages, hashes, push result, remote main, synchronization, commit count, final tree, remote run ID/conclusion and remaining limitations are reported in the corrective completion response, not embedded in this committed file.
+Corrective commit message: `fix(ci): prepare verified geographic source before integration tests`; hash `ed0bfd57055e0c14ca52fbb2392f8b7301e0a46d`; pushed successfully (`bfa8d5e..ed0bfd5  main -> main`). Remote CI run `50468306854` (`https://github.com/hariom710/Digital-Network-Earth/actions/runs/50468306854`), job `155723331006`, check suite `136385559545`: status `completed`, conclusion `success`. All 13 steps succeeded, including pinned source preparation, `npm test`, `npm run geo:verify`, build and Playwright smoke. Annotations for the corrected check run: `[]` (the Node 20 warning and both failure annotations are gone). Commit hashes, synchronization and final tree are reported in the corrective completion response, not embedded in this committed file.
