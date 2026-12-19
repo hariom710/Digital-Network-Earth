@@ -2,6 +2,10 @@
 
 Geographic pipeline design. **Phase 02 implementation status:** dataset acquired, license verified, preprocessing implemented, utilities and compact asset generated and verified. See `docs/ASSET_AND_LICENSE_REGISTER.md` for primary-source evidence and checksums.
 
+## Clean-checkout source provisioning (CI correction)
+
+The expected dataset identity now lives in tracked `assets/geography/source-lock.json`: pinned upstream commit `693f11422f4e08d2da4566b854dda53eb7c39fb3`, exact bytes 1,636,166, SHA-256 `e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b`, 1,420 features, EPSG:4326. `npm run geo:prepare` resolves paths from the script URL (never `process.cwd()`), reuses a verified existing file, otherwise downloads the pinned URL with bounded timeout/retries, validates byte length, checksum, JSON and feature count, writes atomically via `.part` + rename, and fails with actionable errors on mismatch. Raw source and provenance remain gitignored; only the compact runtime asset is distributed. Runtime stays offline; acquisition is development/CI-only.
+
 ## Implemented pipeline (Phase 02)
 
 - Source: Natural Earth 1:50m land GeoJSON via the official vector repository; 1,420 features, SHA-256 `e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b`.

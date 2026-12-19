@@ -29,8 +29,15 @@ Command evidence: `npm test` (25 unit + 2 integration passed), `npm run test:e2e
 | TC-069 | PASS | browser console error collection in smoke test |
 | TC-087 | PASS | repository secret-pattern scan |
 | TC-094 | PASS | declaration generation and type checking |
+| TC-101 | PASS | missing source acquired from pinned URL via injected fetcher |
+| TC-102 | PASS | existing verified source reused without network |
+| TC-103 | PASS | checksum mismatch rejected; no source file written |
+| TC-104 | PASS | corrupted/incomplete existing source replaced and verified |
+| TC-105 | PASS | repo root resolved from module URL, not `process.cwd()` |
+| TC-106 | PASS | missing tracked source lock produces clear error |
+| TC-107 | PASS | wrong feature count rejected by byte validation |
 
-All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation, TC-018 bulk validation, all rendering/animation/integration cases). No rendering or animation test is claimed passed.
+All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation, TC-018 bulk validation, all rendering/animation/integration cases). No rendering or animation test is claimed passed. TC-101…TC-107 were appended during the Phase 02 CI correction; their purpose is clean-checkout source provisioning regression coverage.
 
 ## Geography and coordinates
 
@@ -166,3 +173,10 @@ All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation
 | TC-098 | No mobile-width downgrade | PR-08 | F-077 | 13 | NOT RUN |
 | TC-099 | Multiple-instance benchmark | PR-11 | F-008 | 15 | NOT RUN |
 | TC-100 | Publication approval gate | DR-10 | F-099 | 20 | NOT RUN |
+| TC-101 | Missing source dataset acquired from pinned URL | SR-02, GR-01 | F-014 | 02 | PASS |
+| TC-102 | Existing verified source reused | GR-11 | F-014 | 02 | PASS |
+| TC-103 | Invalid checksum rejected | GR-02, GR-10 | F-014 | 02 | PASS |
+| TC-104 | Corrupted/incomplete source replaced | GR-10 | F-014 | 02 | PASS |
+| TC-105 | Cross-platform path resolution | GR-11 | F-014 | 02 | PASS |
+| TC-106 | Missing tracked source lock handled | GR-02 | F-014 | 02 | PASS |
+| TC-107 | Source feature-count validation | GR-01 | F-014 | 02 | PASS |

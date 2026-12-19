@@ -8,8 +8,9 @@ import {
   decodeLandAsset,
   validateLandAsset,
 } from "../../src/geography/geographic-data.ts";
+import { resolveRepoRoot } from "./source-provider.ts";
 
-const root = process.cwd();
+const root = resolveRepoRoot(import.meta.url);
 const binaryPath = resolve(root, "assets/geography/runtime/land-particles.bin");
 const manifestPath = resolve(root, "assets/geography/runtime/land-particles.manifest.json");
 

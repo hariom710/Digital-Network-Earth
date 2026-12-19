@@ -1,5 +1,7 @@
 # TESTING_MASTER_SPECIFICATION.md
 
+CI verification order (corrected): checkout → setup-node → `npm ci` → typecheck → lint → format:check → `npm run geo:prepare` → unit tests → integration tests → `npm run geo:verify` → build → Playwright install → browser smoke. Geographic source preparation must precede integration tests because the real Natural Earth test reads the local source; the test now emits an actionable error instead of a bare ENOENT. New regression IDs TC-101…TC-107 cover missing-source acquisition, verified reuse, checksum rejection, corrupted-file replacement, cross-platform paths and missing-lock handling using injected fetchers (no live network in unit tests). Real-data integration tests are never skipped or weakened.
+
 Testing strategy. All tests are **NOT RUN** until their implementation phase; stable IDs and mappings live in `docs/TEST_CASE_REGISTER.md`.
 
 ## Unit testing (Vitest)

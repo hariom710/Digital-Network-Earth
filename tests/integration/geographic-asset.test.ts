@@ -31,7 +31,13 @@ describe("generated geographic assets", () => {
   });
 
   it("classifies representative land and ocean locations on the source dataset", async () => {
-    const bytes = await readFile(resolve(root, "assets/geography/source/ne_50m_land.geojson"));
+    const sourcePath = resolve(root, "assets/geography/source/ne_50m_land.geojson");
+    const bytes = await readFile(sourcePath).catch(() => {
+      throw new Error(
+        `Pinned geographic source is missing at ${sourcePath}. ` +
+          "Run `npm run geo:prepare` before integration tests; it verifies the source SHA-256 from the tracked source lock.",
+      );
+    });
     const geojson = JSON.parse(bytes.toString("utf8"));
     const polygons: GeographicPolygon[] = [];
     for (const feature of geojson.features as Array<{

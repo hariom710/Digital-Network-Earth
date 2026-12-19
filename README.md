@@ -183,6 +183,7 @@ npm ci
 npm run typecheck
 npm run lint
 npm run format:check
+npm run geo:prepare
 npm test
 npm run geo:verify
 npm run build

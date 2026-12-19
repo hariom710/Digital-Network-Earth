@@ -9,6 +9,7 @@ import {
   generateCandidates,
   limitDeterministically,
 } from "../../src/geography/spherical-sampling.ts";
+import { readSourceLock, resolveRepoRoot } from "./source-provider.ts";
 
 const CANDIDATE_COUNT = 240_000;
 const TARGET_PARTICLES = 60_000;
@@ -16,7 +17,7 @@ const SEED = 7_102_026;
 const RADIUS = 1;
 const ALGORITHM = "fibonacci-sphere+crossing-aware-point-in-polygon+seeded-y-rotation";
 
-const root = process.cwd();
+const root = resolveRepoRoot(import.meta.url);
 const sourcePath = resolve(root, "assets/geography/source/ne_50m_land.geojson");
 const provenancePath = resolve(root, "assets/geography/source/PROVENANCE.json");
 const outputDir = resolve(root, "assets/geography/runtime");
@@ -27,9 +28,21 @@ const sourceBytes = await readFile(sourcePath).catch(() => {
   throw new Error("source GeoJSON missing — run `npm run geo:prepare` first");
 });
 const sourceChecksum = createHash("sha256").update(sourceBytes).digest("hex");
-const provenance = JSON.parse(await readFile(provenancePath, "utf8"));
-if (provenance.sha256 !== sourceChecksum) {
-  throw new Error("source checksum does not match provenance — refusing to generate assets");
+const lock = await readSourceLock(root);
+let provenance;
+try {
+  provenance = JSON.parse(await readFile(provenancePath, "utf8"));
+} catch {
+  // A clean checkout has no ignored provenance; the tracked lock is authoritative.
+  provenance = {
+    dataset: lock.dataset,
+    sourceUrl: lock.url,
+    license: lock.license,
+    sha256: lock.sha256,
+  };
+}
+if (lock.sha256 !== sourceChecksum || provenance.sha256 !== sourceChecksum) {
+  throw new Error("source checksum does not match the tracked lock — refusing to generate assets");
 }
 
 const geojson = JSON.parse(sourceBytes.toString("utf8"));
