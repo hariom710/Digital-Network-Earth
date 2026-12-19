@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DNE Multiple Instances</title>
+    <style>
+      body {
+        margin: 0;
+        background: #05070d;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: 100vh;
+      }
+      .earth {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="earth" id="a"></div>
+    <div class="earth" id="b"></div>
+    <script type="module" src="./multiple-main.ts"></script>
+  </body>
+</html>

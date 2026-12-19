@@ -1,6 +1,18 @@
 # INTEGRATION_GUIDE.md
 
-Future consumer integration patterns. All examples are **proposed until verified** in later phases. The portfolio is not modified in Phase 01.
+## Phase 05 verified integration patterns
+
+Vanilla: `import { mountDigitalEarth } from "digital-network-earth"; const handle = await mountDigitalEarth(container, { assetUrl, preset: "reference-network" });` — handle exposes `updateConfig`, `pause`, `resume`, `reset`, `getStats`, `getContextState`, `dispose`. Asset is local/bundled; no CDN or runtime Natural Earth download.
+
+React standalone: `import { DigitalEarth } from "digital-network-earth/react"; <DigitalEarth config={{ assetUrl, preset: "cyber-cyan" }} />` — Strict Mode safe, disposes cleanly.
+
+R3F scene-only: `import { DigitalEarthScene } from "digital-network-earth/react"; <Canvas><DigitalEarthScene config={{ assetUrl }} /></Canvas>` — reuses existing Canvas, scene, camera and frame loop; no second WebGL context.
+
+Next.js client: fixture in `examples/nextjs-client` uses a `"use client"` component and `next/dynamic` with `ssr: false`. Fixture build was not executed (Next.js not installed); compatibility is source-level only.
+
+Transparent mode: `background.mode: "transparent"` is the default; the Earth does not set a page background. Animated star/galaxy background is Phase 06; `background.enabled` currently records configuration intent only.
+
+The portfolio is not modified. Future consumer integration patterns below remain documented for context.
 
 ## Vanilla JavaScript / TypeScript
 

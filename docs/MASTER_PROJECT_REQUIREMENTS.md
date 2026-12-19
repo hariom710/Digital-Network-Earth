@@ -176,6 +176,22 @@ In scope: geographic processing, six rendering layers, animation, interaction, t
 | DR-09 | Independent installation verification | Example installs |
 | DR-10 | Publication only with owner approval | Process check |
 
+## Animated space background requirements (D-17 — APPROVED, implementation Phase 06)
+
+| ID | Requirement | Acceptance mechanism |
+|---|---|---|
+| VR-11 | Genuine animated star field, not a static image | Browser frame comparison |
+| VR-12 | Multiple depth layers where visually appropriate | Visual review + layer evidence |
+| VR-13 | Configurable star density, movement speed and colors | Config contract + tests |
+| VR-14 | Optional galaxy-like illumination | Toggle test |
+| VR-15 | Earth works with built-in, transparent or consumer-owned background | Integration tests |
+| AR-19 | Background animation independent of Earth rotation | State test |
+| IR-13 | Background remains optional and hosting-independent | Dependency audit + integration fixture |
+| PR-13 | Background resource budget documented and measured | Performance measurement |
+| DR-11 | Background entry/config exported without forcing runtime use | Export test |
+
+Architecture and configuration boundaries are Phase 05; actual background rendering is Phase 06. These IDs are appended, never renumbered.
+
 ## Acceptance criteria and project completion definition
 
 A phase is accepted when its mapped requirements pass their acceptance mechanisms, its documentation and README are updated, verification evidence is recorded (PASS/FAIL/BLOCKED/NOT RUN/NOT APPLICABLE), and the phase commit is pushed and synchronized. The project is complete when Phases 02–19 are verified, owner visual acceptance is granted, and Phase 20/21 approvals are obtained where applicable. Documentation of a requirement is never evidence of its implementation.

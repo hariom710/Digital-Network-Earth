@@ -1,10 +1,11 @@
 import * as THREE from "three";
-import { AnimationClock } from "../animation/animation-clock.ts";
 import { RotationController } from "../animation/rotation-controller.ts";
 import { resolveRenderConfig, type RenderConfigPatch } from "../config/visual.ts";
 import { PointerInteraction } from "../interaction/pointer-interaction.ts";
 import { generateNodes } from "../network/node-generator.ts";
 import { generateTopology } from "../network/topology-generator.ts";
+import { buildCustomConnections, buildCustomNodes } from "../network/custom-data.ts";
+import type { CustomConnectionInput, CustomNodeInput } from "../network/types.ts";
 import { createAtmosphereLayer } from "../rendering/atmosphere/atmosphere.ts";
 import { createOceanLayer } from "../rendering/ocean/ocean.ts";
 import { createContinentLayer } from "../rendering/continents/continent-particles.ts";
@@ -39,7 +40,8 @@ export type LayerName =
 export interface GlobeEngineOptions {
   readonly landPositions: Float32Array;
   readonly config?: RenderConfigPatch;
-  readonly clock?: AnimationClock;
+  readonly customNodes?: readonly CustomNodeInput[];
+  readonly customConnections?: readonly CustomConnectionInput[];
 }
 
 export function createGlobeEngine(options: GlobeEngineOptions): GlobeEngine {
@@ -50,8 +52,19 @@ export function createGlobeEngine(options: GlobeEngineOptions): GlobeEngine {
 
   const ocean = createOceanLayer(config, resources);
   const continents = createContinentLayer(options.landPositions, config, resources);
-  const nodesData = generateNodes(options.landPositions, config);
-  const connectionsData = generateTopology(nodesData, config);
+  const generatedNodes = generateNodes(options.landPositions, config);
+  const customNodes = buildCustomNodes(options.customNodes ?? [], generatedNodes.length, config);
+  const nodesData = [...generatedNodes, ...customNodes.nodes];
+  const generatedConnections = generateTopology(nodesData, config);
+  const connectionsData = [
+    ...generatedConnections,
+    ...buildCustomConnections(
+      options.customConnections ?? [],
+      customNodes.idMap,
+      generatedConnections.length,
+      config,
+    ),
+  ];
   const nodes = createNodeLayer(nodesData, config, resources);
   const connections = createConnectionLayer(nodesData, connectionsData, config, resources);
   const transmission = createTransmissionLayer(nodesData, connectionsData, config, resources);

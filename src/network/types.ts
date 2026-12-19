@@ -2,6 +2,31 @@ import type { CartesianVector } from "../geography/types.ts";
 
 export type NodeCategory = "geographic" | "decorative";
 
+export interface CustomNodeInput {
+  readonly id: string;
+  readonly latitude: number;
+  readonly longitude: number;
+  readonly altitude?: number;
+  readonly color?: string;
+  readonly size?: number;
+  readonly intensity?: number;
+  readonly pulseFrequency?: number;
+  readonly movement?: { readonly amplitude: number; readonly frequency: number };
+}
+
+export interface CustomConnectionInput {
+  readonly id: string;
+  readonly source: string;
+  readonly target: string;
+  readonly elevation?: number;
+  readonly thickness?: number;
+  readonly color?: string;
+  readonly intensity?: number;
+  readonly direction?: "forward" | "reverse" | "both";
+  readonly speed?: number;
+  readonly trail?: number;
+}
+
 export interface MotionParameters {
   readonly phase: number;
   readonly amplitude: number;

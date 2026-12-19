@@ -56,6 +56,8 @@ export interface RenderConfig {
   readonly radius: number;
   readonly oceanRadius: number;
   readonly particleSize: number;
+  readonly particleDensity: number;
+  readonly maxDpr: number;
   readonly nodeCount: number;
   readonly decorativeNodeCount: number;
   readonly maxDegree: number;
@@ -123,6 +125,8 @@ export const DEFAULT_RENDER_CONFIG: RenderConfig = {
   radius: 1,
   oceanRadius: 0.996,
   particleSize: 2.6,
+  particleDensity: 1,
+  maxDpr: 2,
   nodeCount: 130,
   decorativeNodeCount: 48,
   maxDegree: 5,
@@ -169,6 +173,8 @@ export function resolveRenderConfig(partial: RenderConfigPatch = {}): RenderConf
   finite(config.radius, "radius", 0.1, 10);
   finite(config.oceanRadius, "oceanRadius", 0.01, config.radius);
   finite(config.particleSize, "particleSize", 0.1, 20);
+  finite(config.particleDensity, "particleDensity", 0.05, 1);
+  finite(config.maxDpr, "maxDpr", 0.5, 4);
   integer(config.nodeCount, "nodeCount", 1, 2000);
   integer(config.decorativeNodeCount, "decorativeNodeCount", 0, 500);
   integer(config.maxDegree, "maxDegree", 1, 12);

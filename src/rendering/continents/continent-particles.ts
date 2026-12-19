@@ -34,7 +34,17 @@ export function createContinentLayer(
   config: RenderConfig,
   resources: ResourceManager,
 ): ContinentLayer {
-  const count = landPositions.length / 3;
+  const totalParticles = landPositions.length / 3;
+  const count = Math.max(1, Math.floor(totalParticles * config.particleDensity));
+  const stride = totalParticles / count;
+  const sampledPositions = new Float32Array(count * 3);
+  for (let index = 0; index < count; index += 1) {
+    const source = Math.floor(index * stride) * 3;
+    const target = index * 3;
+    sampledPositions[target] = landPositions[source] ?? 0;
+    sampledPositions[target + 1] = landPositions[source + 1] ?? 0;
+    sampledPositions[target + 2] = landPositions[source + 2] ?? 0;
+  }
   const colors = new Float32Array(count * 3);
   const sizes = new Float32Array(count);
   const phases = new Float32Array(count);
@@ -47,9 +57,9 @@ export function createContinentLayer(
 
   for (let index = 0; index < count; index += 1) {
     const offset = index * 3;
-    const x = landPositions[offset] ?? 0;
-    const y = landPositions[offset + 1] ?? 0;
-    const z = landPositions[offset + 2] ?? 0;
+    const x = sampledPositions[offset] ?? 0;
+    const y = sampledPositions[offset + 1] ?? 0;
+    const z = sampledPositions[offset + 2] ?? 0;
     const latitude = Math.asin(Math.max(-1, Math.min(1, y)));
     const longitude = Math.atan2(z, x);
     const latFactor = Math.abs(latitude) / (Math.PI / 2);
@@ -66,7 +76,7 @@ export function createContinentLayer(
   }
 
   const geometry = resources.track(new THREE.BufferGeometry());
-  geometry.setAttribute("position", new THREE.BufferAttribute(landPositions, 3));
+  geometry.setAttribute("position", new THREE.BufferAttribute(sampledPositions, 3));
   geometry.setAttribute("aColor", new THREE.BufferAttribute(colors, 3));
   geometry.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
   geometry.setAttribute("aPhase", new THREE.BufferAttribute(phases, 1));

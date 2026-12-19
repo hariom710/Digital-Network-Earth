@@ -56,6 +56,20 @@ Command evidence: `npm test` (25 unit + 2 integration passed), `npm run test:e2e
 | TC-125 | PASS | pause/reset browser assertions |
 | TC-126 | PASS | reduced-motion browser context |
 | TC-127 | PASS | dispose with no page errors |
+| TC-128 | PASS | public config defaults, preset and quality merging |
+| TC-129 | PASS | invalid preset/quality/color/camera rejection |
+| TC-130 | PASS | custom palette override and config immutability |
+| TC-131 | PASS | custom node and connection validation |
+| TC-132 | PASS | independent engines and idempotent disposal |
+| TC-133 | PASS | quality density without source asset mutation |
+| TC-134 | PASS | vanilla standalone fixture mount and controls |
+| TC-135 | PASS | React Strict Mode single Canvas |
+| TC-136 | PASS | R3F scene-only Canvas reuse |
+| TC-137 | PASS | multiple instances and selective disposal |
+| TC-138 | BLOCKED | WebGL restore event not emitted by headless browser (loss state verified) |
+| TC-139 | PASS | transparent background integration |
+| TC-140 | PASS | responsive container resize |
+| TC-141 | PASS | full 19-width responsive matrix |
 
 All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation, TC-018 bulk validation, all rendering/animation/integration cases). No rendering or animation test is claimed passed. TC-101…TC-107 were appended during the Phase 02 CI correction; their purpose is clean-checkout source provisioning regression coverage.
 
@@ -220,3 +234,17 @@ All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation
 | TC-125 | Explicit pause precedence and orientation reset | AR-12, AR-13 | F-070 | 04 | PASS |
 | TC-126 | Reduced-motion preference respected while drag works | AR-14 | F-092 | 04 | PASS |
 | TC-127 | Repeated disposal and listener cleanup | FR-06 | F-089 | 04 | PASS |
+| TC-128 | Public config defaults and merging | FR-04, FR-08 | F-073, F-079 | 05 | PASS |
+| TC-129 | Invalid public configuration rejection | FR-09 | F-078 | 05 | PASS |
+| TC-130 | Preset override and config immutability | FR-05 | F-075 | 05 | PASS |
+| TC-131 | Custom node/connection validation | NR-03, NR-09 | F-076 | 05 | PASS |
+| TC-132 | Independent instances and disposal | FR-07, FR-06 | F-008, F-089 | 05 | PASS |
+| TC-133 | Quality density without asset mutation | PR-07 | F-077 | 05 | PASS |
+| TC-134 | Vanilla standalone mounting and controls | IR-01 | F-082 | 05 | PASS |
+| TC-135 | React Strict Mode single Canvas | IR-03 | F-084 | 05 | PASS |
+| TC-136 | R3F scene-only Canvas reuse | IR-04 | F-085 | 05 | PASS |
+| TC-137 | Multiple instances selective disposal | FR-07 | F-008 | 05 | PASS |
+| TC-138 | WebGL context loss/restoration | IR-10 | F-090 | 05 | BLOCKED |
+| TC-139 | Transparent background support | VR-08 | F-006 | 05 | PASS |
+| TC-140 | Responsive container resize | IR-09 | F-091 | 05 | PASS |
+| TC-141 | Full 19-width responsive matrix | TR-04 | F-091 | 05 | PASS |

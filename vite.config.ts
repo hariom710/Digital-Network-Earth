@@ -19,9 +19,13 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: true,
     lib: {
-      entry: resolve(process.cwd(), "src/index.ts"),
+      entry: {
+        index: resolve(process.cwd(), "src/index.ts"),
+        react: resolve(process.cwd(), "src/react.ts"),
+        standalone: resolve(process.cwd(), "src/standalone/mount.ts"),
+      },
       formats: ["es"],
-      fileName: () => "index.js",
+      fileName: (_format, entryName) => `${entryName}.js`,
     },
     rollupOptions: {
       external,

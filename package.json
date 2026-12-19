@@ -15,6 +15,14 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./standalone": {
+      "types": "./dist/standalone.d.ts",
+      "import": "./dist/standalone.js"
     }
   },
   "files": [
@@ -60,10 +68,15 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
+    "@react-three/fiber": "9.8.2",
     "@types/node": "^22.0.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "@types/three": "0.180.0",
     "eslint": "10.17.0",
     "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "three": "0.180.0",
     "typescript": "5.9.3",
     "typescript-eslint": "8.76.0",
