@@ -87,3 +87,7 @@ Commit messages, hashes, push result, remote hash, synchronization, commit count
 Remaining: owner visual acceptance against the private original image (Phase 19); hardware GPU measurement (Phase 06/15); atmosphere, rotation and interaction (Phase 04); public adapters (Phase 05). Phase 04 readiness: ready after this phase's commit and CI verification.
 
 **Final Phase 03 status: COMPLETE WITH LIMITATIONS.**
+
+### Owner decision correction (added in Phase 04)
+
+The sentence above stating that owner visual acceptance requires the private original image was written before D-15 and is inaccurate under the approved decisions. **D-15** removes the mandatory reference-image requirement; final visual acceptance is based on actual rendered output and owner review of that output. The original sentence is retained for historical accuracy and superseded by this correction. **D-16** additionally confirms hosting independence: Netlify is optional and not a library dependency, and no hosting-specific runtime service was introduced.

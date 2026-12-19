@@ -145,12 +145,39 @@ test("pause and resume preserve clock continuity", async ({ page }) => {
   expect(before.stats.particleCount).toBe(60000);
 });
 
-test("captures representative viewport sizes", async ({ page }) => {
-  for (const width of [320, 390, 768, 1024, 1440, 1920]) {
-    await page.setViewportSize({ width, height: Math.max(480, Math.round(width * 0.65)) });
-    await page.goto("/?time=2&dpr=1");
-    await waitForFrames(page);
-    expect(await page.locator("canvas").isVisible()).toBe(true);
-    await page.screenshot({ path: resolve(evidenceDirectory, `06-viewport-${width}.png`) });
-  }
-});
+// Split viewport capture into independent tests: on CI's software WebGL renderer each
+// screenshot is expensive, and six cycles in one test exceeded the 30 s test budget.
+for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+  const height = Math.max(480, Math.round(width * 0.65));
+  test.describe(`viewport ${width}px`, () => {
+    test.use({ viewport: { width, height } });
+
+    test(`captures representative ${width}px rendering`, async ({ page }) => {
+      test.setTimeout(60_000);
+      const errors: string[] = [];
+      page.on("console", (message) => {
+        if (message.type() === "error") errors.push(message.text());
+      });
+      page.on("pageerror", (error) => errors.push(error.message));
+
+      await page.goto("/?time=2&dpr=1");
+      await expect(page.locator("canvas")).toBeVisible();
+      await waitForFrames(page);
+      const api = await debug(page);
+      expect(api.isWebGL2).toBe(true);
+      const rendered = await info(page);
+      expect(rendered.drawCalls).toBeGreaterThan(0);
+      expect(rendered.points).toBeGreaterThan(0);
+      const viewport = page.viewportSize();
+      expect(viewport?.width).toBe(width);
+      expect(viewport?.height).toBe(height);
+      const overflow = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      }));
+      expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth + 1);
+      expect(errors).toEqual([]);
+      await page.screenshot({ path: resolve(evidenceDirectory, `06-viewport-${width}.png`) });
+    });
+  });
+}
