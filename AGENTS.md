@@ -46,11 +46,11 @@ Conflicts must be identified explicitly; the higher-authority instruction wins. 
 
 ## 9. Approved owner decisions
 
-D-01…D-13 are APPROVED and authoritative. Register: `docs/OWNER_DECISION_REGISTER.md`. Do not reopen them without material new evidence.
+D-01…D-14 are APPROVED and authoritative. Register: `docs/OWNER_DECISION_REGISTER.md`. D-14 establishes eight comprehensive phases without reducing scope. Do not reopen decisions without material new evidence.
 
 ## 10. Phase-based implementation workflow
 
-Follow `docs/MASTER_IMPLEMENTATION_ROADMAP.md` exactly. Execute one phase at a time. Each phase requires defined scope, verification, documentation updates, a meaningful commit and push. Do not begin the next phase automatically.
+Follow the eight-phase D-14 roadmap in `docs/MASTER_IMPLEMENTATION_ROADMAP.md`. Legacy phase numbers in active specifications resolve through the mapping table there; historical reports keep their original numbers. Execute one phase at a time. Each phase requires defined scope, verification, documentation updates, a meaningful commit and push. Do not begin the next phase automatically.
 
 ## 11. Scope restrictions
 

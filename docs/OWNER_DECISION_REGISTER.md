@@ -17,7 +17,12 @@ Authoritative owner decisions. All listed decisions are **APPROVED**. Approval t
 | D-11 | Research | Use available verified sources incl. npm registry | Avoid invented metadata | All specifications | APPROVED |
 | D-12 | Git | Commit and push verified changes each phase after verification | Progressive GitHub history | AGENTS.md, ROADMAP | APPROVED |
 | D-13 | README | Portfolio-inspired design; maintain README each phase | Consistent professional presentation | README, AGENTS.md | APPROVED |
+| D-14 | Roadmap | Consolidate the original 21-phase roadmap into eight comprehensive phases without reducing scope, visual quality, animations, features, requirements, testing, documentation or acceptance criteria | Fewer governance boundaries with no loss of work | MASTER_IMPLEMENTATION_ROADMAP, all specifications, IMPLEMENTATION_PROGRESS | APPROVED |
 
 ## Unresolved decisions
 
-None registered in Phase 01. New unresolved items must be added here with question, options, advantages/disadvantages, recommendation, blocking phase and owner status **UNRESOLVED** — never silently approved.
+No unresolved decisions registered. New unresolved items must be added here with question, options, advantages/disadvantages, recommendation, blocking phase and owner status **UNRESOLVED** — never silently approved.
+
+## Decision counts
+
+14 APPROVED decisions (D-01…D-14). D-01…D-13 are unchanged by D-14.

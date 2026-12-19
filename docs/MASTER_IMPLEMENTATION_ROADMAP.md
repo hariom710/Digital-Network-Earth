@@ -1,5 +1,44 @@
 # MASTER_IMPLEMENTATION_ROADMAP.md
 
+## Revised authoritative roadmap (D-14 — APPROVED)
+
+The original 21-phase roadmap is consolidated into eight comprehensive phases. This consolidation does **not** reduce scope, visual quality, animations, features, requirements, testing, documentation or acceptance criteria. All 112 requirement IDs, 100 feature IDs, 100 test IDs and 18 animation IDs are preserved. Preliminary phases 00, 00B and 00C remain historical completed phases.
+
+| Revised phase | Scope | Legacy coverage | Approval gate |
+|---|---|---|---|
+| 01 | Master documentation, governance and architecture | 01 | Completed |
+| 02 | Development infrastructure and geographic data processing | 02–03 | Current |
+| 03 | Globe foundation, continent particles, network nodes, connections and data transmission | 04–08 | After 02 verification |
+| 04 | Atmosphere, ocean refinement, visual depth, automatic rotation and user interaction | 09–10 | After 03 |
+| 05 | Core engine, public API, React adapters, customization, responsive rendering and WebGL recovery | 11–13 | After 04 |
+| 06 | Interactive demo, performance optimization, accessibility, security and privacy | 14–16 | After 05 |
+| 07 | Packaging, independent consumer verification, comprehensive testing and owner visual acceptance | 17–19 | After 06 |
+| 08 | Publication, deployment and portfolio integration | 20–21 | **Three separate explicit approvals** |
+
+### Legacy-to-revised phase mapping
+
+| Legacy phase(s) | Revised phase |
+|---|---|
+| 00, 00B, 00C | Historical — unchanged |
+| 01 | 01 |
+| 02, 03 | 02 |
+| 04, 05, 06, 07, 08 | 03 |
+| 09, 10 | 04 |
+| 11, 12, 13 | 05 |
+| 14, 15, 16 | 06 |
+| 17, 18, 19 | 07 |
+| 20, 21 | 08 |
+
+Phase 08 retains **separate** explicit owner approval gates for npm publication, demo/production deployment and portfolio integration. D-14 authorizes none of them.
+
+### Phase reference interpretation
+
+Active specifications below retain their original legacy phase numbers for traceability and requirement mapping; resolve them through the mapping table above. Historical reports in `docs/Reports/` retain their original phase references and are never rewritten. No requirement, feature, test or animation ID was renumbered or deleted.
+
+---
+
+## Legacy phase detail (retained for traceability; superseded by D-14 mapping)
+
 Authoritative phase sequence. One phase at a time; never begin the next automatically. Feature IDs: `docs/MASTER_FEATURE_REGISTER.md`. Requirement IDs: `docs/MASTER_PROJECT_REQUIREMENTS.md`. D-02 blocks all visual implementation until the original reference image is supplied; nonvisual Phase 03 work may proceed.
 
 ## Phase overview
