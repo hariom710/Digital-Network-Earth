@@ -8,6 +8,8 @@ export * from "./geography/spherical-sampling.ts";
 export * from "./geography/geographic-data.ts";
 export * from "./config/visual.ts";
 export * from "./animation/animation-clock.ts";
+export * from "./animation/rotation-controller.ts";
+export * from "./interaction/pointer-interaction.ts";
 export * from "./network/types.ts";
 export * from "./network/path-evaluator.ts";
 export * from "./network/node-generator.ts";

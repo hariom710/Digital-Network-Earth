@@ -8,6 +8,7 @@ import {
   validateLandAsset,
   type LandAssetManifest,
   type LayerName,
+  type RenderConfigPatch,
 } from "../src/index.ts";
 import particlesUrl from "../assets/geography/runtime/land-particles.bin?url";
 import manifestJson from "../assets/geography/runtime/land-particles.manifest.json";
@@ -27,19 +28,28 @@ function fail(message: string): never {
 }
 
 const parameters = new URLSearchParams(window.location.search);
-const fixedTime = Number(parameters.get("time") ?? "NaN");
+const numeric = (name: string): number => Number(parameters.get(name) ?? "NaN");
+const flag = (name: string, fallback: boolean): boolean => {
+  const value = parameters.get(name);
+  return value === null ? fallback : value !== "0" && value !== "false";
+};
+
+const fixedTime = numeric("time");
 const layerFilter = parameters.get("layer");
 const view = parameters.get("view") ?? "front";
-const dprOverride = Number(parameters.get("dpr") ?? "NaN");
+const dprOverride = numeric("dpr");
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const reducedMotion = flag("reduced", motionQuery.matches);
+const rotationEnabled = flag("rotate", true);
+const interactionEnabled = flag("interaction", true);
+const atmosphereEnabled = flag("atmosphere", true);
 
 const manifest = manifestJson as LandAssetManifest;
-const manifestBytes = manifest.byteLength;
 const initializationStart = performance.now();
-
 const response = await fetch(particlesUrl).catch((error: unknown) => fail(String(error)));
 if (!response.ok) fail(`geographic asset fetch failed: HTTP ${response.status}`);
 const buffer = await response.arrayBuffer();
-if (buffer.byteLength !== manifestBytes) fail("geographic asset byte length mismatch");
+if (buffer.byteLength !== manifest.byteLength) fail("geographic asset byte length mismatch");
 try {
   validateLandAsset(buffer, manifest);
 } catch (error) {
@@ -77,8 +87,23 @@ const position = viewpoints[view] ?? viewpoints.front ?? [0, 0.15, 3.15];
 camera.position.set(position[0], position[1], position[2]);
 camera.lookAt(0, 0, 0);
 
-const engine = createGlobeEngine({ landPositions });
+const speed = numeric("speed");
+const direction = numeric("dir") === -1 ? -1 : 1;
+const config: RenderConfigPatch = {
+  rotation: {
+    enabled: rotationEnabled,
+    speed: Number.isFinite(speed) ? speed : 0.075,
+    direction,
+    reducedMotion,
+  },
+  atmosphere: {
+    enabled: atmosphereEnabled,
+    intensity: Number.isFinite(numeric("atmIntensity")) ? numeric("atmIntensity") : 0.42,
+  },
+};
+const engine = createGlobeEngine({ landPositions, config });
 scene.add(engine.group);
+if (interactionEnabled) engine.attachInteraction(renderer.domElement);
 if (layerFilter) {
   for (const name of [
     "ocean",
@@ -86,6 +111,7 @@ if (layerFilter) {
     "nodes",
     "connections",
     "transmission",
+    "atmosphere",
   ] as LayerName[]) {
     engine.setLayerVisible(name, name === layerFilter);
   }
@@ -93,9 +119,14 @@ if (layerFilter) {
 
 const clock = new AnimationClock();
 if (Number.isFinite(fixedTime)) clock.setTime(fixedTime);
+if (flag("paused", false)) clock.pause();
+
+motionQuery.addEventListener("change", (event) => engine.setReducedMotion(event.matches));
 
 const initializationMs = performance.now() - initializationStart;
-if (status) status.textContent = `core ${LIBRARY_VERSION} — WebGL 2 ready`;
+if (status) {
+  status.textContent = `core ${LIBRARY_VERSION} — WebGL 2 ready${reducedMotion ? " — reduced motion" : ""}`;
+}
 if (statsElement) {
   statsElement.textContent =
     `particles ${engine.stats.particleCount} · nodes ${engine.stats.nodeCount} · ` +
@@ -105,8 +136,11 @@ if (statsElement) {
 let frameCount = 0;
 let frameTimeSum = 0;
 let lastFrameStart = performance.now();
+let animationFrameId = 0;
+let disposed = false;
 
 function renderFrame(timestamp: number): void {
+  if (disposed) return;
   const frameStart = performance.now();
   const snapshot = clock.update(timestamp);
   engine.update(snapshot.elapsed, pixelRatio);
@@ -121,9 +155,9 @@ function renderFrame(timestamp: number): void {
       `avg CPU frame ${(frameTimeSum / frameCount).toFixed(2)} ms`;
   }
   lastFrameStart = frameStart;
-  requestAnimationFrame(renderFrame);
+  animationFrameId = requestAnimationFrame(renderFrame);
 }
-requestAnimationFrame(renderFrame);
+animationFrameId = requestAnimationFrame(renderFrame);
 
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -139,6 +173,7 @@ const debug = {
   engine,
   clock,
   camera,
+  reducedMotion,
   getInfo: () => ({
     frames: frameCount,
     averageCpuFrameMs: frameTimeSum / Math.max(1, frameCount),
@@ -148,6 +183,27 @@ const debug = {
     triangles: renderer.info.render.triangles,
     elapsed: clock.elapsed,
     paused: clock.isPaused,
+    rotationState: engine.rotation.state,
+    rotationQuaternion: {
+      x: engine.rotation.quaternion.x,
+      y: engine.rotation.quaternion.y,
+      z: engine.rotation.quaternion.z,
+      w: engine.rotation.quaternion.w,
+    },
+    autoRotationBlend: engine.rotation.autoRotationBlend,
   }),
+  setRotationSpeed: (value: number) => engine.rotation.setSpeed(value),
+  setRotationDirection: (value: 1 | -1) => engine.rotation.setDirection(value),
+  pauseRotation: () => engine.rotation.pause(),
+  resumeRotation: () => engine.rotation.resume(),
+  resetRotation: () => engine.rotation.reset(),
+  pause: () => clock.pause(),
+  resume: () => clock.resume(),
+  dispose: () => {
+    disposed = true;
+    cancelAnimationFrame(animationFrameId);
+    engine.dispose();
+    renderer.dispose();
+  },
 };
 (window as unknown as { __dneDebug: typeof debug }).__dneDebug = debug;
