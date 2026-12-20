@@ -131,7 +131,18 @@ test("mouse drag pauses auto-rotation and leaves network animation running", asy
   expect(after.elapsed).toBeGreaterThan(before.elapsed);
   expect(after.rotationQuaternion.y).not.toBeCloseTo(before.rotationQuaternion.y, 4);
   await page.screenshot({ path: resolve(evidence, "06-after-mouse-drag.png") });
-  await page.waitForTimeout(3000);
+  // Frame deltas are clamped, so slow software rendering makes the idle-delay timer
+  // advance more slowly than wall-clock time. Wait for the actual state transition
+  // instead of assuming a fixed 3 s wall-clock budget.
+  await page.waitForFunction(
+    () => {
+      const state = (window as unknown as { __dneDebug: DebugApi }).__dneDebug.getInfo()
+        .rotationState;
+      return state === "AUTO_ROTATING" || state === "RESUMING";
+    },
+    undefined,
+    { timeout: 20_000 },
+  );
   const resumed = await info(page);
   expect(["AUTO_ROTATING", "RESUMING"]).toContain(resumed.rotationState);
 });

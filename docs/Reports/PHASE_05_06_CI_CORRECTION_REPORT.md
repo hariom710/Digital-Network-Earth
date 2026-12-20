@@ -76,6 +76,12 @@ One authoritative contract now exists:
 
 Clean-checkout verification and remote CI are recorded in the final report sections.
 
-## 9. Final status
+## 9. Remote CI progression
 
-CI failure run #8 root cause: **verification step skipped, not an environment difference**. All diagnostics resolved under strict TypeScript, prevention added, and the full local verification sequence is green. Phase 05 and Phase 06 remain **COMPLETE WITH LIMITATIONS** pending the documented remote CI conclusion.
+- **Run #8** (`50587277177`, commit `dd1d247`): **failure** at `npm run typecheck` with the 12 diagnostics above. Root cause: verification skipped before push.
+- **Run #9** (`50591228849`, commit `9fbb90d`): **failure** at `npm run test:e2e`, but `npm run typecheck`, `npm run lint`, `npm run format:check`, geographic preparation, unit/integration tests, geographic verification and build **all passed** — confirming the TypeScript correction. The single failure was a pre-existing timing-sensitive assertion in `tests/e2e/phase04.spec.ts`: after a mouse drag it waited a fixed 3 s of wall-clock time and expected the rotation controller to be in `AUTO_ROTATING`/`RESUMING`, but on CI's slow software renderer the state was still `IDLE_WAIT` because frame deltas are clamped and the state machine advances more slowly than wall time. 50 browser tests passed, 1 skipped.
+- **Flaky assertion corrected without weakening it**: the test now waits (20 s budget) for the actual `AUTO_ROTATING`/`RESUMING` transition via `page.waitForFunction`, then still asserts the state. It fails if auto-resume never occurs; it no longer assumes a fixed frame cadence. Verified by `npm run verify` locally (51 passed, 1 skipped).
+
+## 10. Final status
+
+CI failure run #8 root cause: **verification step skipped, not an environment difference**. All diagnostics resolved under strict TypeScript; prevention (`npm run verify`, AGENTS.md §37) added. Clean-checkout verification passed every step. Phase 05 and Phase 06 remain **COMPLETE WITH LIMITATIONS** pending the documented final remote CI conclusion.
