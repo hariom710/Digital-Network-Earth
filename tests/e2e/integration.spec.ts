@@ -107,6 +107,9 @@ test("WebGL context loss and restoration preserve instance state", async ({ page
     const gl = canvas?.getContext("webgl2");
     const extension = gl?.getExtension("WEBGL_lose_context");
     if (!extension) return false;
+    // Retain the exact extension instance: after loss, getExtension() may return
+    // a different object or null, and restoreContext() on it does nothing.
+    (window as unknown as { __loseContextExt: WEBGL_lose_context }).__loseContextExt = extension;
     extension.loseContext();
     return true;
   });
@@ -117,24 +120,22 @@ test("WebGL context loss and restoration preserve instance state", async ({ page
   );
   expect(lost).toBe("lost");
   await page.evaluate(() => {
-    const canvas = document.querySelector("canvas");
-    const gl = canvas?.getContext("webgl2");
-    gl?.getExtension("WEBGL_lose_context")?.restoreContext();
+    (
+      window as unknown as { __loseContextExt: WEBGL_lose_context }
+    ).__loseContextExt.restoreContext();
   });
-  await page
-    .waitForFunction(
-      () =>
-        (window as unknown as { __dneVanilla: VanillaHandle }).__dneVanilla.getContextState() ===
-        "ok",
-      undefined,
-      { timeout: 5_000 },
-    )
-    .catch(() => undefined);
+  await page.waitForFunction(
+    () =>
+      (window as unknown as { __dneVanilla: VanillaHandle }).__dneVanilla.getContextState() ===
+      "ok",
+    undefined,
+    { timeout: 15_000 },
+  );
   const restored = await page.evaluate(() =>
     (window as unknown as { __dneVanilla: VanillaHandle }).__dneVanilla.getContextState(),
   );
-  if (restored !== "ok")
-    test.skip(true, "WEBGL_lose_context restore event did not fire in this browser");
+  expect(restored).toBe("ok");
+  await page.waitForTimeout(600);
   await page.screenshot({ path: resolve(evidence, "06-context-restored.png") });
 });
 

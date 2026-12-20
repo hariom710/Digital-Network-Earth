@@ -66,7 +66,7 @@ Command evidence: `npm test` (25 unit + 2 integration passed), `npm run test:e2e
 | TC-135 | PASS | React Strict Mode single Canvas |
 | TC-136 | PASS | R3F scene-only Canvas reuse |
 | TC-137 | PASS | multiple instances and selective disposal |
-| TC-138 | BLOCKED | WebGL restore event not emitted by headless browser (loss state verified) |
+| TC-138 | PASS | WebGL loss and restoration preserve state (extension instance retained) |
 | TC-139 | PASS | transparent background integration |
 | TC-140 | PASS | responsive container resize |
 | TC-141 | PASS | full 19-width responsive matrix |
@@ -84,6 +84,19 @@ Command evidence: `npm test` (25 unit + 2 integration passed), `npm run test:e2e
 | TC-153 | PASS | consumer-owned background disables built-in stars |
 | TC-154 | PASS | premium demo controls, keyboard access and config copy |
 | TC-155 | PASS | premium demo integration examples and reduced motion |
+| TC-156 | PASS | tarball contents and geographic asset inclusion |
+| TC-157 | PASS | strict NodeNext declaration resolution from installed tarball |
+| TC-158 | PASS | core-only consumer creation, asset loading and disposal |
+| TC-159 | PASS | vanilla consumer production build and browser rendering |
+| TC-160 | PASS | React consumer StrictMode, remount and single canvas |
+| TC-161 | PASS | R3F consumer Canvas reuse and independent Earth disposal |
+| TC-162 | PASS | Next.js production build, server startup and browser rendering |
+| TC-163 | PASS | WebGL context loss and restoration in headless Chromium |
+| TC-164 | PASS | cross-browser WebGL 2 rendering (Chromium, Firefox, WebKit) |
+| TC-165 | PASS | hardware-accelerated in-app rendering evidence |
+| TC-166 | PASS | 60-cycle resource stability stress test |
+| TC-167 | PASS | performance measurements across presets |
+| TC-168 | PASS | Phase 07 visual evidence inventory |
 
 All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation, TC-018 bulk validation, all rendering/animation/integration cases). No rendering or animation test is claimed passed. TC-101…TC-107 were appended during the Phase 02 CI correction; their purpose is clean-checkout source provisioning regression coverage.
 
@@ -258,7 +271,7 @@ All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation
 | TC-135 | React Strict Mode single Canvas | IR-03 | F-084 | 05 | PASS |
 | TC-136 | R3F scene-only Canvas reuse | IR-04 | F-085 | 05 | PASS |
 | TC-137 | Multiple instances selective disposal | FR-07 | F-008 | 05 | PASS |
-| TC-138 | WebGL context loss/restoration | IR-10 | F-090 | 05 | BLOCKED |
+| TC-138 | WebGL context loss/restoration | IR-10 | F-090 | 07 | PASS |
 | TC-139 | Transparent background support | VR-08 | F-006 | 05 | PASS |
 | TC-140 | Responsive container resize | IR-09 | F-091 | 05 | PASS |
 | TC-141 | Full 19-width responsive matrix | TR-04 | F-091 | 05 | PASS |
@@ -276,3 +289,16 @@ All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation
 | TC-153 | Consumer-owned background compatibility | VR-16 | F-103 | 06 | PASS |
 | TC-154 | Premium demo controls and accessibility | DR-11, AR-20 | F-110 | 06 | PASS |
 | TC-155 | Premium demo examples and reduced motion | DR-11, VR-15 | F-110 | 06 | PASS |
+| TC-156 | Tarball contents and asset inclusion | DR-04, DR-06 | F-099 | 07 | PASS |
+| TC-157 | Strict NodeNext declarations from installed tarball | DR-03 | F-099 | 07 | PASS |
+| TC-158 | Core-only consumer creation, asset load and disposal | IR-01 | F-001, F-089 | 07 | PASS |
+| TC-159 | Vanilla consumer production build and browser render | IR-01 | F-082 | 07 | PASS |
+| TC-160 | React consumer StrictMode single canvas and remount | IR-03 | F-084 | 07 | PASS |
+| TC-161 | R3F consumer Canvas reuse and independent disposal | IR-04 | F-085 | 07 | PASS |
+| TC-162 | Next.js 15 production build and runtime rendering | IR-05 | F-087 | 07 | PASS |
+| TC-163 | WebGL context restoration in headless Chromium | IR-10 | F-090 | 07 | PASS |
+| TC-164 | Cross-browser WebGL 2 rendering | TR-05 | F-001 | 07 | PASS |
+| TC-165 | Hardware-accelerated in-app rendering evidence | PR-12 | F-112 | 07 | PASS |
+| TC-166 | 60-cycle creation/disposal resource stability | FR-06 | F-089 | 07 | PASS |
+| TC-167 | Performance measurements across presets | PR-10, PR-11 | F-111 | 07 | PASS |
+| TC-168 | Phase 07 visual evidence inventory | VR-20 | F-113 | 07 | PASS |

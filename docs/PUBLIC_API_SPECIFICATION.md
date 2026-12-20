@@ -1,5 +1,7 @@
 # PUBLIC_API_SPECIFICATION.md
 
+**Phase 07 note:** `DigitalEarthScene` is loaded lazily from the `./react` entry, so the core and vanilla entries never evaluate React Three Fiber. The published export paths are `digital-network-earth`, `digital-network-earth/react` and `digital-network-earth/standalone`; declarations map to `dist/index.d.ts`, `dist/react.d.ts` and `dist/standalone/mount.d.ts` respectively.
+
 **Phase 05 implemented API:** core exports `createDigitalEarth(config)` (synchronous, requires `config.landPositions`), `createDigitalEarthFromAsset(config)` (async, supports `config.assetUrl`), `mountDigitalEarth(container, config, options)` (standalone owned renderer), and lifecycle controls `updateConfig`, `setCustomNodes`, `setCustomConnections`, `pause`, `resume`, `reset`, `attachInteraction`, `setLayerVisible`, `setReducedMotion`, `getState`, `dispose`. React entry exports `<DigitalEarth />` and `<DigitalEarthScene />`. Config includes `preset`, `quality`, `camera`, `background`, `customNodes`, `customConnections`, `assetUrl` and all existing render categories. Structural updates (preset/quality/counts/custom data) rebuild the engine while preserving orientation; uniform-only updates apply in place. Scene-only mode never creates a renderer or RAF loop.
 
 Proposed public API. **Not implemented in Phase 01.** Illustrative signatures below are design direction, not verified APIs. Implemented contracts must be published separately after Phase 11 verification.

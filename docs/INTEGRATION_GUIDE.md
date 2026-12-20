@@ -1,5 +1,32 @@
 # INTEGRATION_GUIDE.md
 
+## Phase 07 verified package installation
+
+The package is prepared but **not published**. Install the locally generated tarball:
+
+```bash
+npm pack                        # in Digital Network Earth
+npm install ./digital-network-earth-0.1.0-dev.0.tgz three@0.180.0
+```
+
+The tarball includes `dist/*.js`, `dist/**/*.d.ts`, and `assets/geography/runtime/land-particles.bin` + manifest. Core import (`digital-network-earth`) needs only `three`. The `./react` entry exports `<DigitalEarth />` and `<DigitalEarthScene />`; the R3F implementation is loaded lazily, but consumers importing this entry should install `@react-three/fiber` (plus `react`/`react-dom`) to satisfy the optional peer. `./standalone` maps to `dist/standalone.js` with declarations at `dist/standalone/mount.d.ts`.
+
+Next.js 15 App Router consumers must add the following to `next.config.ts` (verified with Next 15.5.7):
+
+```ts
+const config = {
+  outputFileTracingRoot: process.cwd(),
+  transpilePackages: ["digital-network-earth"],
+  webpack: (cfg) => {
+    cfg.resolve.alias["@react-three/fiber"] =
+      require("node:path").resolve(process.cwd(), "node_modules/@react-three/fiber");
+    return cfg;
+  },
+};
+```
+
+Use a `"use client"` component with `dynamic(() => import("./earth-client"), { ssr: false })`; copy `land-particles.bin` and its manifest into `public/`. Without the webpack alias, Next externalizes the optional R3F peer into a browser `require` that throws at runtime.
+
 ## Phase 05 verified integration patterns
 
 Vanilla: `import { mountDigitalEarth } from "digital-network-earth"; const handle = await mountDigitalEarth(container, { assetUrl, preset: "reference-network" });` — handle exposes `updateConfig`, `pause`, `resume`, `reset`, `getStats`, `getContextState`, `dispose`. Asset is local/bundled; no CDN or runtime Natural Earth download.

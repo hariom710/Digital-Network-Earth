@@ -10,6 +10,22 @@
     "type": "git",
     "url": "git+https://github.com/hariom710/Digital-Network-Earth.git"
   },
+  "homepage": "https://github.com/hariom710/Digital-Network-Earth#readme",
+  "bugs": "https://github.com/hariom710/Digital-Network-Earth/issues",
+  "keywords": [
+    "threejs",
+    "webgl",
+    "earth",
+    "globe",
+    "typescript",
+    "react",
+    "react-three-fiber",
+    "visualization"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "types": "./dist/index.d.ts",
   "sideEffects": false,
   "exports": {
     ".": {
@@ -21,18 +37,21 @@
       "import": "./dist/react.js"
     },
     "./standalone": {
-      "types": "./dist/standalone.d.ts",
+      "types": "./dist/standalone/mount.d.ts",
       "import": "./dist/standalone.js"
-    }
+    },
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "assets/geography/runtime",
     "LICENSE",
     "README.md"
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p tsconfig.build.json && vite build",
+    "build": "tsc -p tsconfig.build.json && vite build && vite build --config vite.lib.config.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
     "format": "prettier --write .",

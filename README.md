@@ -23,12 +23,12 @@
     <img src="https://img.shields.io/badge/LinkedIn-Hariom%20Balang-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="linkedin" />
   </a>
   <img src="https://img.shields.io/badge/License-MIT-22D3EE?style=for-the-badge" alt="MIT license" />
-  <img src="https://img.shields.io/badge/Status-Phase%2006-8B5CF6?style=for-the-badge" alt="development status" />
+  <img src="https://img.shields.io/badge/Status-Phase%2007-8B5CF6?style=for-the-badge" alt="development status" />
 </p>
 
 ---
 
-> **Project status:** Phases 05 and 06 implemented and verified. The real WebGL 2 globe is now a reusable, framework-independent library with a typed config, vanilla mount API, React standalone and React Three Fiber scene-only adapters, six color presets, four quality presets, custom nodes/connections, responsive rendering, WebGL recovery and a shader-driven animated star/galaxy background with three parallax depth layers. A premium interactive demo is at `demo/premium.html`. 69 unit, 2 integration and 51 browser tests pass under strict TypeScript; `npm run verify` is the mandatory pre-push gate. There is **no published npm package** and no final owner visual acceptance yet. See [Development Progress](#development-progress), [Development Preview](#development-preview) and [Documentation](#documentation).
+> **Project status:** Phase 07 engineering complete (pending final CI). The library is packaged as a locally installable tarball with corrected exports, declarations and a bundled geographic asset. Independent core, vanilla, React, R3F and Next.js consumers were installed from the tarball and verified in production builds and browsers. WebGL restoration now passes, hardware acceleration was measured on AMD Radeon D3D11 (~150 FPS headed), and three browsers were verified. Phases 05 and 06 implemented and verified. The real WebGL 2 globe is now a reusable, framework-independent library with a typed config, vanilla mount API, React standalone and React Three Fiber scene-only adapters, six color presets, four quality presets, custom nodes/connections, responsive rendering, WebGL recovery and a shader-driven animated star/galaxy background with three parallax depth layers. A premium interactive demo is at `demo/premium.html`. 69 unit, 2 integration and 51 browser tests pass under strict TypeScript; `npm run verify` is the mandatory pre-push gate. There is **no published npm package** and no final owner visual acceptance yet. See [Development Progress](#development-progress), [Development Preview](#development-preview) and [Documentation](#documentation).
 
 ---
 
@@ -198,7 +198,7 @@ npm run build
 npm run test:e2e
 ```
 
-Geographic preprocessing: `npm run geo:prepare`, `npm run geo:generate`, `npm run geo:verify`. Peer dependencies are declared (Three.js required; React-family optional) and React is not imported by the core entry. `npm pack` verification and consumer installs remain planned; do not attempt to install this project from npm.
+Geographic preprocessing: `npm run geo:prepare`, `npm run geo:generate`, `npm run geo:verify`. Run `npm run verify` for the complete mandatory gate. `npm pack` produced a 717 kB tarball verified in isolated consumers; install locally with `npm install ./digital-network-earth-0.1.0-dev.0.tgz three@0.180.0`. The package is **not published** — do not attempt to install it from the public npm registry. Next.js consumers require the config documented in [INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md).
 
 ##  Development Progress
 
@@ -213,16 +213,16 @@ The original 21-phase roadmap was consolidated into eight comprehensive phases b
 | 04 | Atmosphere, ocean depth, rotation and interaction | Complete with limitations |
 | 05 | Core engine, public API, adapters, responsive rendering and recovery | Complete with limitations |
 | 06 | Animated space background, premium demo, visual refinement, performance, accessibility, security | Complete with limitations |
-| 07 | Packaging, consumer verification, comprehensive testing, owner acceptance | Planned |
+| 07 | Packaging, tarball consumer verification, comprehensive testing, owner acceptance preparation | Complete with limitations — pending final CI |
 | 08 | Publication, deployment and portfolio integration | Planned — three separate approval gates |
 
-**Verified ID counts:** 112 requirements, 100 features (plus Phase 06 appendices), 155 test cases, 19 animations, **17 approved owner decisions** (D-15 visual gate superseded, D-16 hosting independence, D-17 animated background). See [IMPLEMENTATION_PROGRESS.md](docs/IMPLEMENTATION_PROGRESS.md).
+**Verified ID counts:** 112 requirements, 100 features (plus phase appendices), 168 test cases, 19 animations, **17 approved owner decisions** (D-15 visual gate superseded, D-16 hosting independence, D-17 animated background). See [IMPLEMENTATION_PROGRESS.md](docs/IMPLEMENTATION_PROGRESS.md).
 
 **Verified tooling:** TypeScript 5.9.3, Three.js 0.180.0 (peer), Vite 8.4.4, Vitest 5.1.2, Playwright 1.66.0, ESLint 10.17.0, Prettier 3.10.3, Node.js 22.21.1, npm 11.11.0.
 
 **Geographic data:** Natural Earth 1:50m public-domain land data; 1,421 polygons, 60,000 deterministic particles, 720,000-byte asset, SHA-256 `ef5bfa4fe0c1b30a2cedc22dca54dcd2a1ab12c78891a2e37d4fbb898c1318ae`; primary-source license evidence in [ASSET_AND_LICENSE_REGISTER.md](docs/ASSET_AND_LICENSE_REGISTER.md).
 
-**Known limitations:** the original reference image has **not been supplied** (D-15 keeps work unblocked; final visual acceptance remains with the owner). The package name returned npm E404 — **not published**. WebGL context restoration is unverified in headless browsers (I-014) and the Next.js fixture build was not executed (I-015). Benchmarks ran on SwiftShader, not hardware GPU; no universal FPS guarantee is made. Screenshot evidence exists in `docs/Reports/Phase_03_Evidence`, `Phase_04_Evidence`, `Phase_05_Evidence` and `Phase_06_Evidence`. See [ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md).
+**Known limitations:** the original reference image has **not been supplied** (D-15 keeps work unblocked; final visual acceptance remains with the owner). The package is **not published** (name checked available, unreserved). GPU timer-query execution time is unavailable, so only CPU submission and displayed frame cadence are reported; no universal FPS guarantee is made. Screenshot evidence exists in `docs/Reports/Phase_03_Evidence` through `Phase_07_Evidence`. See [ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md).
 
 **Workflow note:** all owner decisions D-01 through D-14 are approved, including D-12 (phase commits/pushes), D-13 (README maintenance) and D-14 (eight-phase roadmap).
 

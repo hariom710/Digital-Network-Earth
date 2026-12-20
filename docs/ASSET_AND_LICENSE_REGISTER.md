@@ -28,6 +28,10 @@ Generated runtime asset: `assets/geography/runtime/land-particles.bin`, 720,000 
 
 The raw downloaded GeoJSON and provenance file are temporary preprocessing artifacts and are gitignored; only the derived compact asset is committed. No large archive is committed.
 
+## Phase 07 distribution verification
+
+`npm pack --dry-run` and `npm pack` confirmed the tarball includes only `dist/`, `assets/geography/runtime/land-particles.bin` (720,000 bytes, SHA-256 `ef5bfa4f…3eae`), `land-particles.manifest.json` (932 bytes), `LICENSE`, `README.md` and `package.json`. No raw GeoJSON, reports, screenshots, Playwright traces, credentials, private reference image or development fixtures are distributed. Independent consumers loaded the asset from the installed tarball with no preprocessing, CDN, hardcoded URL or network request beyond the local asset path. MIT project license and Natural Earth public-domain status were reaffirmed; no third-party notice is missing from the distributed set.
+
 ## Reference image
 
 | Asset | Expected path | Availability | Redistribution |
