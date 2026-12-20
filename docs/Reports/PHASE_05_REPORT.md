@@ -1,5 +1,33 @@
 # Phase 05 — Reusable library, React integration, customization and responsive rendering
 
+> **Correction notice (CI run #8):** this report was previously published while `npm run typecheck` had not been executed. Phase 05/06 were not fully verified at that time. The strict TypeScript diagnostics were resolved under `npm run verify`, and the verified acceptance matrix below supersedes the earlier claims. See `docs/Reports/PHASE_05_06_CI_CORRECTION_REPORT.md`.
+
+## Verified Phase 05 acceptance matrix
+
+| Criterion | Status | Supporting evidence |
+|---|---|---|
+| Framework-independent public API | PASS | `createDigitalEarth`, `createDigitalEarthFromAsset`, `DigitalEarthInstance`; `tests/unit/public-api.test.ts` |
+| Typed configuration | PASS | `src/config/public.ts`, `src/config/visual.ts`; strict typecheck + 69 unit tests |
+| Runtime configuration updates | PASS | `updateConfig` uniform/structural split; unit tests |
+| Visual presets | PASS | 6 presets in `src/config/presets.ts`; evidence screenshots |
+| Quality presets | PASS | low/balanced/high/ultra with documented budgets |
+| Custom geographic nodes | PASS | `tests/unit/public-api.test.ts` validation tests |
+| Custom connections | PASS | endpoint/duplicate/self-connection validation tests |
+| Vanilla integration | PASS | `tests/e2e/integration.spec.ts`, `mountDigitalEarth` |
+| React standalone integration | PASS | Strict Mode single Canvas test |
+| R3F scene-only integration | PASS | Canvas reuse test |
+| Next.js compatibility | PARTIAL | source fixture only; I-015 build not executed |
+| Public entry points | PASS | `.`, `./react`, `./standalone`; declaration generation verified |
+| Camera controls | PASS | `CameraConfig` validation and standalone reset |
+| Optional zoom | PASS | wheel handler gated by `camera.zoom` |
+| Full responsive viewport matrix | PASS | 19 widths in `tests/e2e/responsive.spec.ts` |
+| DPR management | PASS | `maxDpr` resolution in `mountDigitalEarth` |
+| Transparent background | PASS | `tests/e2e/integration.spec.ts` + background e2e |
+| Multiple independent instances | PASS | unit + browser tests |
+| WebGL context loss and restoration | PARTIAL | loss handled; restore blocked in headless (I-014) |
+| Resource disposal | PASS | idempotent disposal tests |
+| Integration documentation | PASS | `INTEGRATION_GUIDE.md` updated |
+
 ## Executive summary
 
 Phase 05 transformed the existing 3D Earth engine into a reusable, framework-independent library with typed configuration, standalone vanilla integration, React and React Three Fiber adapters, responsive rendering, WebGL context recovery, and comprehensive test coverage. All 112 requirements, 100 features and 127 test IDs from the roadmap are preserved. The phase establishes the architectural boundaries and configuration system needed for Phase 06's animated space background rendering.

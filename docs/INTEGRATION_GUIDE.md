@@ -10,7 +10,9 @@ R3F scene-only: `import { DigitalEarthScene } from "digital-network-earth/react"
 
 Next.js client: fixture in `examples/nextjs-client` uses a `"use client"` component and `next/dynamic` with `ssr: false`. Fixture build was not executed (Next.js not installed); compatibility is source-level only.
 
-Transparent mode: `background.mode: "transparent"` is the default; the Earth does not set a page background. Animated star/galaxy background is Phase 06; `background.enabled` currently records configuration intent only.
+Animated space background (Phase 06): set `background: { enabled: true, mode: "transparent", starDensity: 0.6, movementSpeed: 0.1, starColors: ["#22D3EE", "#8B5CF6"], galaxyGlow: false }`. The background is a separate shader-driven layer with three parallax depth layers; it counter-rotates against the Earth so its motion is independent. `mode: "consumer"` disables built-in stars so the consumer's own background is preserved; `mode: "builtin"` enables galaxy illumination. Reduced-motion freezes background animation. A full interactive control panel demonstrating every option is available at `demo/premium.html`.
+
+Transparent mode: `background.mode: "transparent"` is the default; the Earth does not set a page background.
 
 The portfolio is not modified. Future consumer integration patterns below remain documented for context.
 

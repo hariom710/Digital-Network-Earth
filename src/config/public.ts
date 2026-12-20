@@ -11,7 +11,7 @@ import { resolveRenderConfig, type RenderConfig, type RenderConfigPatch } from "
 
 export type BackgroundMode = "transparent" | "builtin" | "consumer";
 
-/** Configuration boundary only. Actual background rendering is Phase 06. */
+/** Consumer-supplied background configuration. Every field is optional when supplied. */
 export interface BackgroundConfig {
   readonly enabled: boolean;
   readonly mode: BackgroundMode;
@@ -19,6 +19,17 @@ export interface BackgroundConfig {
   readonly movementSpeed: number;
   readonly starColors: readonly string[];
   readonly galaxyGlow: boolean;
+}
+
+/** Fully resolved and validated internal background configuration. */
+export interface ResolvedBackgroundConfig {
+  readonly enabled: boolean;
+  readonly mode: BackgroundMode;
+  readonly starDensity: number;
+  readonly movementSpeed: number;
+  readonly starColors: readonly string[];
+  readonly galaxyGlow: boolean;
+  readonly reducedMotion: boolean;
 }
 
 export interface CameraConfig {
@@ -47,7 +58,7 @@ export interface ResolvedDigitalEarthConfig {
   readonly render: RenderConfig;
   readonly preset: PresetName;
   readonly quality: QualityName;
-  readonly background: BackgroundConfig;
+  readonly background: ResolvedBackgroundConfig;
   readonly camera: CameraConfig;
   readonly landPositions: Float32Array | undefined;
   readonly assetUrl: string | undefined;
@@ -66,19 +77,44 @@ const DEFAULT_CAMERA: CameraConfig = {
   zoom: false,
 };
 
-const DEFAULT_BACKGROUND: BackgroundConfig = {
+const DEFAULT_BACKGROUND: ResolvedBackgroundConfig = {
   enabled: false,
   mode: "transparent",
   starDensity: 0.5,
   movementSpeed: 0.1,
   starColors: ["#E2E8F0", "#22D3EE", "#8B5CF6"],
   galaxyGlow: false,
+  reducedMotion: false,
 };
 
 function finite(value: number, name: string, min: number, max: number): number {
   if (!Number.isFinite(value)) throw new TypeError(`${name} must be finite`);
   if (value < min || value > max) throw new RangeError(`${name} must be in [${min}, ${max}]`);
   return value;
+}
+
+/** Resolves and validates consumer background input. Returns an immutable contract. */
+export function resolveBackgroundConfig(
+  partial?: Partial<BackgroundConfig>,
+  reducedMotion = false,
+): ResolvedBackgroundConfig {
+  const merged: ResolvedBackgroundConfig = { ...DEFAULT_BACKGROUND, ...partial, reducedMotion };
+  finite(merged.starDensity, "background.starDensity", 0, 1);
+  finite(merged.movementSpeed, "background.movementSpeed", 0, 5);
+  if (!["transparent", "builtin", "consumer"].includes(merged.mode)) {
+    throw new RangeError("background.mode must be transparent, builtin or consumer");
+  }
+  if (typeof merged.enabled !== "boolean")
+    throw new TypeError("background.enabled must be boolean");
+  if (typeof merged.galaxyGlow !== "boolean")
+    throw new TypeError("background.galaxyGlow must be boolean");
+  for (const color of merged.starColors) {
+    if (typeof color !== "string" || !/^#[0-9a-fA-F]{6}$/.test(color))
+      throw new TypeError("background.starColors must be #RRGGBB strings");
+  }
+  if (merged.starColors.length === 0)
+    throw new RangeError("background.starColors must contain at least one color");
+  return merged;
 }
 
 export function resolveDigitalEarthConfig(
@@ -110,16 +146,7 @@ export function resolveDigitalEarthConfig(
       : {}),
   };
   const render = resolveRenderConfig(patch);
-  const background: BackgroundConfig = { ...DEFAULT_BACKGROUND, ...config.background };
-  finite(background.starDensity, "background.starDensity", 0, 1);
-  finite(background.movementSpeed, "background.movementSpeed", 0, 5);
-  if (!["transparent", "builtin", "consumer"].includes(background.mode)) {
-    throw new RangeError("background.mode must be transparent, builtin or consumer");
-  }
-  for (const color of background.starColors) {
-    if (!/^#[0-9a-fA-F]{6}$/.test(color))
-      throw new TypeError("background.starColors must be #RRGGBB");
-  }
+  const background = resolveBackgroundConfig(config.background, render.rotation.reducedMotion);
 
   const camera: CameraConfig = { ...DEFAULT_CAMERA, ...config.camera };
   finite(camera.fov, "camera.fov", 10, 120);

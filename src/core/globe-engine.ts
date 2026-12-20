@@ -1,6 +1,11 @@
 import * as THREE from "three";
 import { RotationController } from "../animation/rotation-controller.ts";
 import { resolveRenderConfig, type RenderConfigPatch } from "../config/visual.ts";
+import {
+  resolveBackgroundConfig,
+  type BackgroundConfig,
+  type ResolvedBackgroundConfig,
+} from "../config/public.ts";
 import { PointerInteraction } from "../interaction/pointer-interaction.ts";
 import { generateNodes } from "../network/node-generator.ts";
 import { generateTopology } from "../network/topology-generator.ts";
@@ -41,12 +46,17 @@ export type LayerName =
 export interface GlobeEngineOptions {
   readonly landPositions: Float32Array;
   readonly config?: RenderConfigPatch;
+  readonly background?: Partial<BackgroundConfig>;
   readonly customNodes?: readonly CustomNodeInput[];
   readonly customConnections?: readonly CustomConnectionInput[];
 }
 
 export function createGlobeEngine(options: GlobeEngineOptions): GlobeEngine {
   let config = resolveRenderConfig(options.config);
+  const background: ResolvedBackgroundConfig = resolveBackgroundConfig(
+    options.background,
+    config.rotation.reducedMotion,
+  );
   const resources = new ResourceManager();
   const group = new THREE.Group();
   group.name = "digital-network-earth";
@@ -70,7 +80,7 @@ export function createGlobeEngine(options: GlobeEngineOptions): GlobeEngine {
   const connections = createConnectionLayer(nodesData, connectionsData, config, resources);
   const transmission = createTransmissionLayer(nodesData, connectionsData, config, resources);
   const atmosphere = createAtmosphereLayer(config, resources);
-  const starField = createStarFieldLayer(config.background, resources);
+  const starField = createStarFieldLayer(background, resources);
   const rotation = new RotationController(config.rotation, config.rotation.reducedMotion);
 
   group.add(
@@ -119,7 +129,7 @@ export function createGlobeEngine(options: GlobeEngineOptions): GlobeEngine {
       connections.uniforms.uTime.value = elapsedSeconds;
       transmission.uniforms.uTime.value = elapsedSeconds;
       transmission.uniforms.uPixelRatio.value = pixelRatio;
-      starField.update(elapsedSeconds, pixelRatio);
+      starField.update(elapsedSeconds, pixelRatio, rotation.quaternion);
     },
     updateConfig(partial: RenderConfigPatch): void {
       if (disposed) return;
@@ -150,6 +160,7 @@ export function createGlobeEngine(options: GlobeEngineOptions): GlobeEngine {
     },
     setReducedMotion(reduced: boolean): void {
       rotation.setReducedMotion(reduced);
+      starField.setReducedMotion(reduced);
     },
     dispose(): void {
       if (disposed) return;

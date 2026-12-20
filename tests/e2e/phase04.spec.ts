@@ -61,7 +61,7 @@ test("atmosphere renders and can be disabled without changing other layers", asy
   await waitForFrames(page);
   const enabled = await page.locator("canvas").screenshot();
   const state = await info(page);
-  expect(state.drawCalls).toBe(7);
+  expect(state.drawCalls).toBe(6);
   expect(state.points).toBeGreaterThan(60000);
   await page.screenshot({ path: resolve(evidence, "02-combined-globe.png") });
 
@@ -70,7 +70,7 @@ test("atmosphere renders and can be disabled without changing other layers", asy
   const disabled = await page.locator("canvas").screenshot();
   expect(enabled.equals(disabled)).toBe(false);
   const disabledState = await info(page);
-  expect(disabledState.drawCalls).toBe(6);
+  expect(disabledState.drawCalls).toBe(5);
   await page.screenshot({ path: resolve(evidence, "03-atmosphere-disabled.png") });
   expect(errors).toEqual([]);
 });

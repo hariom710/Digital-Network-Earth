@@ -70,6 +70,20 @@ Command evidence: `npm test` (25 unit + 2 integration passed), `npm run test:e2e
 | TC-139 | PASS | transparent background integration |
 | TC-140 | PASS | responsive container resize |
 | TC-141 | PASS | full 19-width responsive matrix |
+| TC-142 | PASS | background config defaults, partial merge and validation |
+| TC-143 | PASS | invalid background density, speed, mode, colors and flags rejected |
+| TC-144 | PASS | star field enable/disable and transparent/consumer modes |
+| TC-145 | PASS | star density scales count and resources are owned |
+| TC-146 | PASS | multiple depth layers with parallax attributes |
+| TC-147 | PASS | shader uniforms advance independently of Earth rotation |
+| TC-148 | PASS | reduced motion freezes background animation |
+| TC-149 | PASS | independent instances and idempotent disposal with background |
+| TC-150 | PASS | rendered star field animates without Earth rotation (screenshots) |
+| TC-151 | PASS | custom star colors, density and galaxy change rendered output |
+| TC-152 | PASS | transparent background with stars enabled |
+| TC-153 | PASS | consumer-owned background disables built-in stars |
+| TC-154 | PASS | premium demo controls, keyboard access and config copy |
+| TC-155 | PASS | premium demo integration examples and reduced motion |
 
 All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation, TC-018 bulk validation, all rendering/animation/integration cases). No rendering or animation test is claimed passed. TC-101…TC-107 were appended during the Phase 02 CI correction; their purpose is clean-checkout source provisioning regression coverage.
 
@@ -248,3 +262,17 @@ All other test IDs remain **NOT RUN** (notably TC-004 great-circle interpolation
 | TC-139 | Transparent background support | VR-08 | F-006 | 05 | PASS |
 | TC-140 | Responsive container resize | IR-09 | F-091 | 05 | PASS |
 | TC-141 | Full 19-width responsive matrix | TR-04 | F-091 | 05 | PASS |
+| TC-142 | Background config defaults and partial merge | VR-11, VR-12 | F-101 | 06 | PASS |
+| TC-143 | Invalid background config rejection | VR-13, VR-14 | F-102 | 06 | PASS |
+| TC-144 | Star field enable/disable and modes | VR-15, VR-16 | F-103 | 06 | PASS |
+| TC-145 | Density scaling and owned resources | PR-13, FR-06 | F-104 | 06 | PASS |
+| TC-146 | Multiple depth layers and parallax | VR-12 | F-105 | 06 | PASS |
+| TC-147 | Independent shader uniform animation | AR-19 | F-106 | 06 | PASS |
+| TC-148 | Reduced-motion background freeze | VR-15 | F-107 | 06 | PASS |
+| TC-149 | Independent background instances and disposal | FR-07, FR-06 | F-108 | 06 | PASS |
+| TC-150 | Rendered animation vs Earth rotation (evidence) | AR-19, IR-13 | F-106 | 06 | PASS |
+| TC-151 | Custom colors, density and galaxy output | VR-14, VR-13 | F-109 | 06 | PASS |
+| TC-152 | Transparent rendering with stars | VR-08 | F-103 | 06 | PASS |
+| TC-153 | Consumer-owned background compatibility | VR-16 | F-103 | 06 | PASS |
+| TC-154 | Premium demo controls and accessibility | DR-11, AR-20 | F-110 | 06 | PASS |
+| TC-155 | Premium demo examples and reduced motion | DR-11, VR-15 | F-110 | 06 | PASS |

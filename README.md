@@ -23,12 +23,12 @@
     <img src="https://img.shields.io/badge/LinkedIn-Hariom%20Balang-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="linkedin" />
   </a>
   <img src="https://img.shields.io/badge/License-MIT-22D3EE?style=for-the-badge" alt="MIT license" />
-  <img src="https://img.shields.io/badge/Status-Phase%2004-8B5CF6?style=for-the-badge" alt="development status" />
+  <img src="https://img.shields.io/badge/Status-Phase%2006-8B5CF6?style=for-the-badge" alt="development status" />
 </p>
 
 ---
 
-> **Project status:** Phase 04 implemented and browser-verified. The real WebGL 2 globe now has a Fresnel atmosphere, refined dark-ocean shading, smooth quaternion-based automatic rotation, mouse/touch drag, damping, idle delay, eased auto-resume and explicit reduced-motion support. 52 unit, 2 integration and 19 browser tests pass; remote CI is verification-only. There is **no published package or public adapter yet**. See [Development Progress](#development-progress), [Development Preview](#development-preview) and [Documentation](#documentation).
+> **Project status:** Phases 05 and 06 implemented and verified. The real WebGL 2 globe is now a reusable, framework-independent library with a typed config, vanilla mount API, React standalone and React Three Fiber scene-only adapters, six color presets, four quality presets, custom nodes/connections, responsive rendering, WebGL recovery and a shader-driven animated star/galaxy background with three parallax depth layers. A premium interactive demo is at `demo/premium.html`. 69 unit, 2 integration and 51 browser tests pass under strict TypeScript; `npm run verify` is the mandatory pre-push gate. There is **no published npm package** and no final owner visual acceptance yet. See [Development Progress](#development-progress), [Development Preview](#development-preview) and [Documentation](#documentation).
 
 ---
 
@@ -75,7 +75,7 @@ All values above are proposed starting points, not final choices. Under approved
 
 Run `npm run dev` and open the preview URL. Query parameters support engineering inspection: `?time=1` fixes animation time, `?layer=continents|nodes|connections|transmission|atmosphere` isolates a layer, `?view=front|side|top|back` selects a camera viewpoint, `?dpr=1` fixes device pixel ratio, `?rotate=0` disables auto-rotation, `?speed=` and `?dir=-1` adjust rotation, `?atmosphere=0` or `?atmIntensity=` controls the glow, `?paused=1` freezes the animation clock, and `?interaction=0` disables pointer controls.
 
-Current verified preview statistics: 60,000 land particles, 178 nodes (130 geographic + 48 decorative), 395 connections, 3,950 transmission points, **6 draw calls**, 64,128 rendered points and 18,472 triangles. Phase 04 before/after evidence is in [docs/Reports/Phase_04_Evidence](docs/Reports/Phase_04_Evidence); Phase 03 evidence remains in [Phase_03_Evidence](docs/Reports/Phase_03_Evidence). Measurements were taken on a headless SwiftShader renderer — not representative of GPU hardware.
+Current verified preview statistics: 60,000 land particles, 178 nodes (130 geographic + 48 decorative), 395 connections, 3,950 transmission points, **6 draw calls** (7 with the animated star field enabled), 64,128 rendered points and 18,472 triangles. Phase 04 before/after evidence is in [docs/Reports/Phase_04_Evidence](docs/Reports/Phase_04_Evidence); Phase 03 evidence remains in [Phase_03_Evidence](docs/Reports/Phase_03_Evidence). Measurements were taken on a headless SwiftShader renderer — not representative of GPU hardware.
 
 ##  Highlights
 
@@ -209,20 +209,20 @@ The original 21-phase roadmap was consolidated into eight comprehensive phases b
 | 00 / 00B / 00C | Historical preliminary phases | Complete |
 | 01 | Master documentation, governance and architecture | Complete with limitations |
 | 02 | Development infrastructure and geographic data processing | Complete with limitations |
-| 03 | Globe foundation, continent particles, nodes, connections, transmission | Implemented and browser-verified (pending final CI) |
-| 04 | Atmosphere, ocean depth, rotation and interaction | Implemented and browser-verified (pending final CI) |
-| 05 | Core engine, public API, adapters, responsive rendering and recovery | Planned |
-| 06 | Demo, performance, accessibility, security and privacy | Planned |
+| 03 | Globe foundation, continent particles, nodes, connections, transmission | Complete with limitations |
+| 04 | Atmosphere, ocean depth, rotation and interaction | Complete with limitations |
+| 05 | Core engine, public API, adapters, responsive rendering and recovery | Complete with limitations |
+| 06 | Animated space background, premium demo, visual refinement, performance, accessibility, security | Complete with limitations |
 | 07 | Packaging, consumer verification, comprehensive testing, owner acceptance | Planned |
 | 08 | Publication, deployment and portfolio integration | Planned — three separate approval gates |
 
-**Verified ID counts:** 112 requirements, 100 features, 100 test cases, 18 animations, **14 approved owner decisions**. See [IMPLEMENTATION_PROGRESS.md](docs/IMPLEMENTATION_PROGRESS.md).
+**Verified ID counts:** 112 requirements, 100 features (plus Phase 06 appendices), 155 test cases, 19 animations, **17 approved owner decisions** (D-15 visual gate superseded, D-16 hosting independence, D-17 animated background). See [IMPLEMENTATION_PROGRESS.md](docs/IMPLEMENTATION_PROGRESS.md).
 
 **Verified tooling:** TypeScript 5.9.3, Three.js 0.180.0 (peer), Vite 8.4.4, Vitest 5.1.2, Playwright 1.66.0, ESLint 10.17.0, Prettier 3.10.3, Node.js 22.21.1, npm 11.11.0.
 
 **Geographic data:** Natural Earth 1:50m public-domain land data; 1,421 polygons, 60,000 deterministic particles, 720,000-byte asset, SHA-256 `ef5bfa4fe0c1b30a2cedc22dca54dcd2a1ab12c78891a2e37d4fbb898c1318ae`; primary-source license evidence in [ASSET_AND_LICENSE_REGISTER.md](docs/ASSET_AND_LICENSE_REGISTER.md).
 
-**Known limitations:** the original reference image (`docs/references/earth-reference.webp`) has **not been supplied** and blocks visual implementation. The package name returned npm E404 (not published; availability not guaranteed). Real-GPU rendering and frame-time measurements are pending; remote CI result not yet observed. No screenshots or FPS claims exist. See [ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md).
+**Known limitations:** the original reference image has **not been supplied** (D-15 keeps work unblocked; final visual acceptance remains with the owner). The package name returned npm E404 — **not published**. WebGL context restoration is unverified in headless browsers (I-014) and the Next.js fixture build was not executed (I-015). Benchmarks ran on SwiftShader, not hardware GPU; no universal FPS guarantee is made. Screenshot evidence exists in `docs/Reports/Phase_03_Evidence`, `Phase_04_Evidence`, `Phase_05_Evidence` and `Phase_06_Evidence`. See [ISSUE_REGISTER.md](docs/ISSUE_REGISTER.md).
 
 **Workflow note:** all owner decisions D-01 through D-14 are approved, including D-12 (phase commits/pushes), D-13 (README maintenance) and D-14 (eight-phase roadmap).
 

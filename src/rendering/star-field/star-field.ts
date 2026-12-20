@@ -1,145 +1,131 @@
 import * as THREE from "three";
+import type { ResolvedBackgroundConfig } from "../../config/public.ts";
+import type { ResourceManager } from "../../core/resource-manager.ts";
+import { starFieldFragmentShader, starFieldVertexShader } from "../../shaders/star-field-shader.ts";
 
-/** Creates a star field background layer for the Digital Earth globe. */
-export interface StarFieldOptions {
-  readonly enabled: boolean;
-  readonly mode: "transparent" | "builtin" | "consumer";
-  readonly starDensity: number;
-  readonly movementSpeed: number;
-  readonly starColors: readonly string[];
-  readonly galaxyGlow: boolean;
-  readonly density?: number; // internal: normalized 0-1
+/** Typed uniform contract for the star-field shader. */
+export type StarFieldUniforms = {
+  readonly uTime: { value: number };
+  readonly uMovementSpeed: { value: number };
+  readonly uStarDensity: { value: number };
+  readonly uGalaxyGlow: { value: number };
+  readonly uPixelRatio: { value: number };
+};
+
+/** Lifecycle and rendering result of a star-field layer. */
+export interface StarFieldLayer {
+  readonly group: THREE.Group;
+  readonly uniforms: StarFieldUniforms;
+  readonly starCount: number;
+  readonly depthLayers: number;
+  update(elapsedSeconds: number, pixelRatio: number, earthQuaternion: THREE.Quaternion): void;
+  setReducedMotion(reduced: boolean): void;
+  dispose(): void;
 }
 
-/** Creates a star field group that can be added to the Earth's group. */
-export function createStarFieldLayer(
-  background?: Partial<StarFieldOptions>,
-  resources?: THREE.LoadingManager,
-): StarFieldResult {
-  const options: StarFieldOptions = {
-    enabled: background?.enabled ?? false,
-    mode: background?.mode ?? "transparent",
-    starDensity: background?.starDensity ?? 0.5,
-    movementSpeed: background?.movementSpeed ?? 0.1,
-    starColors: background?.starColors ?? ["#E2E8F0", "#22D3EE", "#8B5CF6"],
-    galaxyGlow: background?.galaxyGlow ?? false,
-    density: background?.density ?? 0.5,
-  };
+const DEFAULT_STAR_COLOR = "#E2E8F0";
+const MIN_STARS = 200;
+const MAX_STARS = 9000;
+const DEPTH_LAYERS = 3;
 
-  const geometry = new THREE.BufferGeometry();
-  const starCount = Math.floor(6000 * options.density);
+/** Creates a GPU-batched animated star field owned by the supplied ResourceManager. */
+export function createStarFieldLayer(
+  config: ResolvedBackgroundConfig,
+  resources: ResourceManager,
+): StarFieldLayer {
+  const starCount = Math.max(
+    MIN_STARS,
+    Math.round(THREE.MathUtils.clamp(config.starDensity, 0, 1) * MAX_STARS),
+  );
   const positions = new Float32Array(starCount * 3);
   const colors = new Float32Array(starCount * 3);
-  const sizes = new Float32Array(starCount * 1);
+  const sizes = new Float32Array(starCount);
+  const depths = new Float32Array(starCount);
 
-  const colorObjects: THREE.Color[] = [];
-  for (const hex of options.starColors) {
-    colorObjects.push(new THREE.Color(hex));
-  }
+  const palette = config.starColors.map((hex) => new THREE.Color(hex));
+  const fallback = new THREE.Color(DEFAULT_STAR_COLOR);
 
-  for (let i = 0; i < starCount; i++) {
-    // Spherical distribution with more stars near the center
+  for (let index = 0; index < starCount; index += 1) {
+    const layer = index % DEPTH_LAYERS;
+    const depth = layer / (DEPTH_LAYERS - 1);
+    // Distant layers are placed farther from the origin than near layers.
+    const radius = 18 + depth * 22;
     const theta = Math.random() * Math.PI * 2;
     const phi = Math.acos(2 * Math.random() - 1);
-    const radius = 1 + Math.random() * 0.5;
 
-    positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-    positions[i * 3 + 2] = radius * Math.cos(phi);
+    positions[index * 3] = radius * Math.sin(phi) * Math.cos(theta);
+    positions[index * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+    positions[index * 3 + 2] = radius * Math.cos(phi);
 
-    // Pick a color from the configured palette
-    const colorIndex = i % colorObjects.length;
-    const color = colorObjects[colorIndex];
-    colors[i * 3] = color.r;
-    colors[i * 3 + 1] = color.g;
-    colors[i * 3 + 2] = color.b;
+    const color = palette[index % palette.length] ?? fallback;
+    colors[index * 3] = color.r;
+    colors[index * 3 + 1] = color.g;
+    colors[index * 3 + 2] = color.b;
 
-    // Size based on density
-    sizes[i] = 0.02 + Math.random() * 0.03;
+    sizes[index] = 0.35 + (1 - depth) * 0.65 + Math.random() * 0.25;
+    depths[index] = depth;
   }
 
+  const geometry = resources.track(new THREE.BufferGeometry());
   geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   geometry.setAttribute("size", new THREE.BufferAttribute(sizes, 1));
+  geometry.setAttribute("aDepth", new THREE.BufferAttribute(depths, 1));
+  // Stars are a background: never clipped by the near Earth geometry.
+  geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 40);
 
-  const material = new THREE.ShaderMaterial({
-    uniforms: {
-      uTime: { value: 0 },
-      uMovementSpeed: { value: options.movementSpeed },
-      uStarDensity: { value: options.starDensity },
-      uGalaxyGlow: { value: options.galaxyGlow ? 1 : 0 },
-    },
-    vertexShader: /* glsl */ `
-      attribute float size;
-      attribute vec3 color;
-      varying float vSize;
-      varying vec3 vColor;
-      uniform float uTime;
-      uniform float uMovementSpeed;
-      uniform float uStarDensity;
-
-      void main() {
-        vSize = size;
-        vColor = color;
-        vec3 pos = position;
-        
-        // Slow rotation of the star field
-        float angle = uTime * uMovementSpeed;
-        float cz = cos(angle);
-        float sz = sin(angle);
-        
-        // Rotate around Y axis
-        vec3 rotated = pos;
-        rotated.x = pos.x * cz - pos.z * sz;
-        rotated.z = pos.x * sz + pos.z * cz;
-        
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(rotated, 1.0);
-        gl_PointSize = size * uStarDensity * 2.0;
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      varying vec3 vColor;
-      varying float vSize;
-      uniform float uGalaxyGlow;
-
-      void main() {
-        float alpha = smoothstep(0.2, 1.0, vSize / 0.1);
-        
-        if (uGalaxyGlow > 0.5) {
-          // Add subtle galaxy-like swirl
-          float r = length(gl_PointCoord - 0.5);
-          float angle = atan(r, 0.1) + 0.01;
-          float spiral = sin(angle * 6.0) * 0.1;
-          alpha *= 1.0 + spiral;
-        }
-        
-        gl_FragColor = vec4(vColor, alpha);
-      }
-    `,
-    transparent: true,
-    blending: THREE.AdditiveBlending,
-    depthTest: true,
-    depthWrite: false,
-  });
-
-  const stars = new THREE.Points(geometry, material);
-  stars.name = "star-field";
-
-  let elapsed = 0;
-
-  const update = (deltaSeconds: number): void => {
-    elapsed += deltaSeconds;
-    material.uniforms.uTime.value = elapsed;
+  const uniforms: StarFieldUniforms = {
+    uTime: { value: 0 },
+    uMovementSpeed: { value: config.movementSpeed },
+    uStarDensity: { value: config.starDensity },
+    uGalaxyGlow: { value: config.galaxyGlow ? 1 : 0 },
+    uPixelRatio: { value: 1 },
   };
+  const material = resources.track(
+    new THREE.ShaderMaterial({
+      uniforms,
+      vertexShader: starFieldVertexShader,
+      fragmentShader: starFieldFragmentShader,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
+  );
+
+  // Transparent and consumer-owned modes keep the background optional.
+  const enabled = config.enabled && config.mode !== "consumer";
+  const points = new THREE.Points(geometry, material);
+  points.name = "star-field";
+  points.frustumCulled = false;
+  points.visible = enabled;
+  points.renderOrder = -1;
+
+  const group = new THREE.Group();
+  group.name = "star-field-group";
+  group.add(points);
+
+  let reducedMotion = config.reducedMotion;
+  const inverse = new THREE.Quaternion();
 
   return {
-    group: new THREE.Group().add(stars),
-    update,
-    dispose: (): void => {
-      stars.geometry.dispose();
-      stars.material.dispose();
+    group,
+    uniforms,
+    starCount,
+    depthLayers: DEPTH_LAYERS,
+    update(elapsedSeconds: number, pixelRatio: number, earthQuaternion: THREE.Quaternion): void {
+      uniforms.uTime.value = reducedMotion || !enabled ? 0 : elapsedSeconds;
+      uniforms.uPixelRatio.value = pixelRatio;
+      // Counter-rotate so the background never inherits the Earth's orientation.
+      inverse.copy(earthQuaternion).invert();
+      group.quaternion.copy(inverse);
+    },
+    setReducedMotion(reduced: boolean): void {
+      reducedMotion = reduced;
+      uniforms.uTime.value = reduced ? 0 : uniforms.uTime.value;
+    },
+    dispose(): void {
+      group.clear();
     },
   };
 }
-
-export type { StarFieldOptions };

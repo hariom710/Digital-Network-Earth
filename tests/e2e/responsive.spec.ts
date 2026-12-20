@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-const widths = [320, 360, 375, 390, 414, 430, 480, 600, 768, 820, 912, 1024, 1280, 1366, 1440, 1536, 1920, 2560, 3840];
+const widths = [
+  320, 360, 375, 390, 414, 430, 480, 600, 768, 820, 912, 1024, 1280, 1366, 1440, 1536, 1920, 2560,
+  3840,
+];
 
 for (const width of widths) {
   test.describe(`responsive ${width}px`, () => {

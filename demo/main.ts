@@ -6,6 +6,7 @@ import {
   decodeLandAsset,
   LIBRARY_VERSION,
   validateLandAsset,
+  type BackgroundConfig,
   type LandAssetManifest,
   type LayerName,
   type RenderConfigPatch,
@@ -43,6 +44,12 @@ const reducedMotion = flag("reduced", motionQuery.matches);
 const rotationEnabled = flag("rotate", true);
 const interactionEnabled = flag("interaction", true);
 const atmosphereEnabled = flag("atmosphere", true);
+const backgroundEnabled = flag("background", false);
+const backgroundMode = (parameters.get("bgMode") ?? "transparent") as BackgroundConfig["mode"];
+const backgroundDensity = numeric("bgDensity");
+const backgroundSpeed = numeric("bgSpeed");
+const backgroundGalaxy = flag("bgGalaxy", false);
+const backgroundColorsParam = parameters.get("bgColors");
 
 const manifest = manifestJson as LandAssetManifest;
 const initializationStart = performance.now();
@@ -101,7 +108,17 @@ const config: RenderConfigPatch = {
     intensity: Number.isFinite(numeric("atmIntensity")) ? numeric("atmIntensity") : 0.42,
   },
 };
-const engine = createGlobeEngine({ landPositions, config });
+const background: Partial<BackgroundConfig> = {
+  enabled: backgroundEnabled,
+  mode: backgroundMode,
+  starDensity: Number.isFinite(backgroundDensity) ? backgroundDensity : 0.5,
+  movementSpeed: Number.isFinite(backgroundSpeed) ? backgroundSpeed : 0.1,
+  galaxyGlow: backgroundGalaxy,
+  ...(backgroundColorsParam
+    ? { starColors: backgroundColorsParam.split(",").filter((value) => value.length > 0) }
+    : {}),
+};
+const engine = createGlobeEngine({ landPositions, config, background });
 scene.add(engine.group);
 if (interactionEnabled) engine.attachInteraction(renderer.domElement);
 if (layerFilter) {
@@ -191,6 +208,19 @@ const debug = {
       w: engine.rotation.quaternion.w,
     },
     autoRotationBlend: engine.rotation.autoRotationBlend,
+    backgroundEnabled,
+    backgroundStars: (() => {
+      const starField = engine.group.getObjectByName("star-field");
+      if (!(starField instanceof THREE.Points) || !starField.visible) return 0;
+      return starField.geometry.getAttribute("position").count;
+    })(),
+    backgroundTime: (() => {
+      const starField = engine.group.getObjectByName("star-field");
+      if (!(starField instanceof THREE.Points)) return 0;
+      const material = starField.material as THREE.ShaderMaterial;
+      const uniform = material.uniforms["uTime"] as { value: number } | undefined;
+      return uniform?.value ?? 0;
+    })(),
   }),
   setRotationSpeed: (value: number) => engine.rotation.setSpeed(value),
   setRotationDirection: (value: 1 | -1) => engine.rotation.setDirection(value),

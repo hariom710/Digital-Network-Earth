@@ -190,7 +190,7 @@ In scope: geographic processing, six rendering layers, animation, interaction, t
 | PR-13 | Background resource budget documented and measured | Performance measurement |
 | DR-11 | Background entry/config exported without forcing runtime use | Export test |
 
-Architecture and configuration boundaries are Phase 05; actual background rendering is Phase 06. These IDs are appended, never renumbered.
+Architecture and configuration boundaries were established in Phase 05; actual shader-based background rendering with 3 depth layers, configurable density/speed/colors, galaxy illumination, counter-rotation for independence, reduced-motion and transparent/consumer modes was implemented and verified in Phase 06 (see `docs/Reports/PHASE_06_REPORT.md`). These IDs are appended, never renumbered.
 
 ## Acceptance criteria and project completion definition
 

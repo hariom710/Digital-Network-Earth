@@ -9,7 +9,6 @@ import {
   resolveDigitalEarthConfig,
   type DigitalEarthConfig,
   type ResolvedDigitalEarthConfig,
-  type ResolvedBackgroundConfig,
 } from "../config/public.ts";
 import { loadLandAsset } from "../geography/asset-loader.ts";
 import type { CustomConnectionInput, CustomNodeInput } from "../network/types.ts";
@@ -68,6 +67,7 @@ function buildInstance(
   let engine: GlobeEngine = createGlobeEngine({
     landPositions,
     config: resolved.render,
+    background: resolved.background,
     customNodes: resolved.customNodes,
     customConnections: resolved.customConnections,
   });
@@ -83,6 +83,7 @@ function buildInstance(
     engine = createGlobeEngine({
       landPositions,
       config: next.render,
+      background: next.background,
       customNodes: next.customNodes,
       customConnections: next.customConnections,
     });
@@ -121,6 +122,7 @@ function buildInstance(
         patch.transmissionPerConnection !== undefined ||
         patch.trailLength !== undefined ||
         patch.particleDensity !== undefined ||
+        patch.background !== undefined ||
         patch.customNodes !== undefined ||
         patch.customConnections !== undefined;
       if (structural) rebuild(next);

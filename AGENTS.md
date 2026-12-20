@@ -155,3 +155,7 @@ Reuse verified evidence; avoid repeated environment discovery, broad scans and f
 ## 36. Mandatory final report format
 
 Every phase report must state objective, actual scope, verified evidence, files created/modified, verification commands and results, failures/limitations, decision/policy compliance, Git commit hash, push result, synchronization, final status, and next-phase readiness. Distinguish implemented, documented, approved, recommended and unverified information.
+
+## 37. Mandatory pre-push verification (D-12)
+
+Vitest and Playwright transpile TypeScript with esbuild and do **not** type-check. Passing tests are not proof that `tsc` succeeds. Before every commit and push under D-12, run `npm run verify` (typecheck, lint, format:check, geo:prepare, test, geo:verify, build, e2e) on the exact tree being committed. A green test suite alone is never sufficient evidence for a verified push. CI failure run #8 (commit `dd1d247`) was caused by skipping this step.

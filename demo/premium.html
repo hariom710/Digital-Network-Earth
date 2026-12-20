@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Network Earth — Premium Interactive Demo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #05070d;
+        --panel: rgba(7, 10, 19, 0.86);
+        --line: rgba(34, 211, 238, 0.22);
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #22d3ee;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      #app {
+        position: fixed;
+        inset: 0;
+      }
+      #earth {
+        position: absolute;
+        inset: 0;
+      }
+      #earth canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #panel {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: min(340px, calc(100vw - 24px));
+        max-height: calc(100vh - 24px);
+        overflow: auto;
+        padding: 14px 16px 18px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        backdrop-filter: blur(10px);
+        font-size: 13px;
+      }
+      #panel h1 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        color: var(--accent);
+      }
+      #panel h2 {
+        margin: 16px 0 6px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 6px 0;
+      }
+      label span {
+        color: var(--text);
+      }
+      input[type="range"] {
+        width: 130px;
+        accent-color: var(--accent);
+      }
+      input[type="color"] {
+        width: 34px;
+        height: 24px;
+        border: 0;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      input[type="checkbox"] {
+        accent-color: var(--accent);
+        width: 16px;
+        height: 16px;
+      }
+      select {
+        width: 150px;
+        padding: 4px 6px;
+        background: #0b1220;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      button {
+        padding: 7px 10px;
+        margin: 3px 3px 0 0;
+        background: #0b1220;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      code {
+        display: block;
+        white-space: pre-wrap;
+        word-break: break-word;
+        background: #04060b;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px;
+        font-size: 11px;
+        color: #cbd5e1;
+        max-height: 180px;
+        overflow: auto;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      #status {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #error {
+        display: none;
+        margin-top: 10px;
+        padding: 8px;
+        color: #fecdd3;
+        background: #3f0d20;
+        border-radius: 6px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      @media (max-width: 640px) {
+        #panel {
+          top: auto;
+          bottom: 8px;
+          right: 8px;
+          left: 8px;
+          width: auto;
+          max-height: 52vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <div id="earth" aria-label="Interactive 3D digital Earth visualization"></div>
+      <aside id="panel" aria-label="Earth controls">
+        <h1>Digital Network Earth</h1>
+        <div>Premium interactive demo · reusable library</div>
+
+        <h2>Appearance</h2>
+        <label
+          ><span>Visual preset</span>
+          <select id="preset" aria-label="Visual preset">
+            <option value="reference-network">Reference Network</option>
+            <option value="cyber-cyan">Cyber Cyan</option>
+            <option value="violet">Violet</option>
+            <option value="emerald">Emerald</option>
+            <option value="monochrome">Monochrome</option>
+          </select>
+        </label>
+        <label
+          ><span>Quality</span>
+          <select id="quality" aria-label="Quality preset">
+            <option value="low">Low</option>
+            <option value="balanced" selected>Balanced</option>
+            <option value="high">High</option>
+            <option value="ultra">Ultra</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Custom colors</legend>
+          <label
+            ><span>Cyan</span
+            ><input type="color" id="colorCyan" value="#22d3ee" aria-label="Cyan color"
+          /></label>
+          <label
+            ><span>Blue</span
+            ><input type="color" id="colorBlue" value="#3b82f6" aria-label="Blue color"
+          /></label>
+          <label
+            ><span>Violet</span
+            ><input type="color" id="colorViolet" value="#8b5cf6" aria-label="Violet color"
+          /></label>
+          <label
+            ><span>Magenta</span
+            ><input type="color" id="colorMagenta" value="#ec4899" aria-label="Magenta color"
+          /></label>
+        </fieldset>
+
+        <h2>Globe &amp; network</h2>
+        <label
+          ><span>Particle density <output id="particleOut">1.00</output></span>
+          <input
+            type="range"
+            id="particleDensity"
+            min="0.05"
+            max="1"
+            step="0.05"
+            value="1"
+            aria-label="Particle density"
+          />
+        </label>
+        <label
+          ><span>Connection thickness <output id="connectionOut">0.0022</output></span>
+          <input
+            type="range"
+            id="connectionThickness"
+            min="0.0005"
+            max="0.01"
+            step="0.0001"
+            value="0.0022"
+            aria-label="Connection thickness"
+          />
+        </label>
+        <label
+          ><span
+            >Atmosphere
+            <input type="checkbox" id="atmosphere" checked aria-label="Atmosphere enabled"
+          /></span>
+          <input
+            type="range"
+            id="atmIntensity"
+            min="0"
+            max="2"
+            step="0.05"
+            value="0.42"
+            aria-label="Atmosphere intensity"
+          />
+        </label>
+
+        <h2>Motion</h2>
+        <label
+          ><span
+            >Auto rotation
+            <input type="checkbox" id="rotation" checked aria-label="Auto rotation enabled"
+          /></span>
+          <input
+            type="range"
+            id="rotationSpeed"
+            min="0"
+            max="0.4"
+            step="0.005"
+            value="0.075"
+            aria-label="Rotation speed"
+          />
+        </label>
+        <label
+          ><span>Direction</span>
+          <select id="direction" aria-label="Rotation direction">
+            <option value="1">Clockwise</option>
+            <option value="-1">Counter-clockwise</option>
+          </select>
+        </label>
+        <label
+          ><span
+            >Interaction
+            <input type="checkbox" id="interaction" checked aria-label="Interaction enabled"
+          /></span>
+          <input
+            type="range"
+            id="dragSensitivity"
+            min="0.0005"
+            max="0.02"
+            step="0.0005"
+            value="0.0042"
+            aria-label="Drag sensitivity"
+          />
+        </label>
+
+        <h2>Animated space background</h2>
+        <label
+          ><span
+            >Star field
+            <input type="checkbox" id="background" checked aria-label="Star field enabled"
+          /></span>
+          <span></span>
+        </label>
+        <label
+          ><span>Star density <output id="starOut">0.60</output></span>
+          <input
+            type="range"
+            id="starDensity"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.6"
+            aria-label="Star density"
+          />
+        </label>
+        <label
+          ><span>Movement speed <output id="speedOut">0.10</output></span>
+          <input
+            type="range"
+            id="movementSpeed"
+            min="0"
+            max="2"
+            step="0.05"
+            value="0.1"
+            aria-label="Background movement speed"
+          />
+        </label>
+        <label
+          ><span
+            >Galaxy glow
+            <input type="checkbox" id="galaxy" aria-label="Galaxy illumination" /></span
+          ><span></span
+        ></label>
+        <label
+          ><span
+            >Transparent
+            <input
+              type="checkbox"
+              id="transparent"
+              checked
+              aria-label="Transparent background mode" /></span
+          ><span></span
+        ></label>
+
+        <h2>Actions</h2>
+        <div class="row">
+          <button id="pause" type="button">Pause</button>
+          <button id="resetOrientation" type="button">Reset orientation</button>
+          <button id="resetCamera" type="button">Reset camera</button>
+          <button id="restore" type="button">Restore defaults</button>
+          <button id="copy" type="button">Copy config</button>
+        </div>
+
+        <h2>Integration examples</h2>
+        <label
+          ><span>Show</span>
+          <select id="example" aria-label="Integration example">
+            <option value="vanilla">Vanilla JavaScript</option>
+            <option value="react">React standalone</option>
+            <option value="r3f">React Three Fiber</option>
+          </select>
+        </label>
+        <code id="code"></code>
+        <div id="status" role="status">initializing…</div>
+        <div id="error" role="alert"></div>
+      </aside>
+    </main>
+    <script type="module" src="./premium-main.ts"></script>
+  </body>
+</html>

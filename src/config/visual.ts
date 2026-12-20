@@ -83,7 +83,6 @@ export interface RenderConfigPatch extends Partial<
   readonly oceanShading?: Partial<OceanShadingConfig>;
   readonly rotation?: Partial<RotationConfig>;
   readonly interaction?: Partial<InteractionConfig>;
-  readonly background?: Partial<BackgroundConfig>;
 }
 
 export const DEFAULT_ATMOSPHERE: AtmosphereConfig = {
