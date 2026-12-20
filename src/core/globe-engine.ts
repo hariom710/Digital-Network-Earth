@@ -12,6 +12,7 @@ import { createContinentLayer } from "../rendering/continents/continent-particle
 import { createNodeLayer } from "../rendering/nodes/node-renderer.ts";
 import { createConnectionLayer } from "../rendering/connections/connection-renderer.ts";
 import { createTransmissionLayer } from "../rendering/transmission/transmission-renderer.ts";
+import { createStarFieldLayer } from "../rendering/star-field/star-field.ts";
 import { ResourceManager } from "./resource-manager.ts";
 
 export interface GlobeStats {
@@ -69,6 +70,7 @@ export function createGlobeEngine(options: GlobeEngineOptions): GlobeEngine {
   const connections = createConnectionLayer(nodesData, connectionsData, config, resources);
   const transmission = createTransmissionLayer(nodesData, connectionsData, config, resources);
   const atmosphere = createAtmosphereLayer(config, resources);
+  const starField = createStarFieldLayer(config.background, resources);
   const rotation = new RotationController(config.rotation, config.rotation.reducedMotion);
 
   group.add(
@@ -78,15 +80,17 @@ export function createGlobeEngine(options: GlobeEngineOptions): GlobeEngine {
     nodes.points,
     transmission.points,
     atmosphere.mesh,
+    starField.group,
   );
 
-  const layers: Record<LayerName, THREE.Object3D> = {
+  const layers: Record<LayerName | "starField", THREE.Object3D> = {
     ocean: ocean.mesh,
     continents: continents.points,
     nodes: nodes.points,
     connections: connections.mesh,
     transmission: transmission.points,
     atmosphere: atmosphere.mesh,
+    starField: starField.group,
   };
   let disposed = false;
   let lastElapsed = 0;
@@ -115,6 +119,7 @@ export function createGlobeEngine(options: GlobeEngineOptions): GlobeEngine {
       connections.uniforms.uTime.value = elapsedSeconds;
       transmission.uniforms.uTime.value = elapsedSeconds;
       transmission.uniforms.uPixelRatio.value = pixelRatio;
+      starField.update(elapsedSeconds, pixelRatio);
     },
     updateConfig(partial: RenderConfigPatch): void {
       if (disposed) return;
@@ -135,7 +140,7 @@ export function createGlobeEngine(options: GlobeEngineOptions): GlobeEngine {
       rotation.setDirection(config.rotation.direction);
       rotation.setEnabled(config.rotation.enabled);
     },
-    setLayerVisible(layer: LayerName, visible: boolean): void {
+    setLayerVisible(layer: LayerName | "starField", visible: boolean): void {
       const object = layers[layer];
       if (object) object.visible = visible;
     },
@@ -153,6 +158,7 @@ export function createGlobeEngine(options: GlobeEngineOptions): GlobeEngine {
       for (const object of Object.values(layers)) object.removeFromParent();
       ocean.dispose();
       atmosphere.dispose();
+      starField.dispose();
       resources.dispose();
     },
   };

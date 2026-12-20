@@ -9,6 +9,7 @@ import {
   resolveDigitalEarthConfig,
   type DigitalEarthConfig,
   type ResolvedDigitalEarthConfig,
+  type ResolvedBackgroundConfig,
 } from "../config/public.ts";
 import { loadLandAsset } from "../geography/asset-loader.ts";
 import type { CustomConnectionInput, CustomNodeInput } from "../network/types.ts";
