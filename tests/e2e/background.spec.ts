@@ -45,7 +45,9 @@ test("animated star field renders and moves independently of Earth rotation", as
   page.on("pageerror", (error) => errors.push(error.message));
 
   // Rotation disabled: any visual change must come from the background animation.
-  await page.goto("/?dpr=1&rotate=0&time=0&background=1&bgSpeed=1.5&bgDensity=0.8&bgGalaxy=1");
+  await page.goto(
+    "/?dpr=1&rotate=0&time=0&background=1&bgMode=transparent&bgSpeed=1.5&bgDensity=0.8&bgGalaxy=1",
+  );
   await expect(page.locator("canvas")).toBeVisible();
   await waitForFrames(page, 0.2);
   const first = await info(page);
@@ -89,13 +91,13 @@ test("Earth rotates while background stays at rest when background is disabled",
 test("custom colors, density and galaxy illumination change rendered output", async ({ page }) => {
   test.setTimeout(60_000);
   await page.goto(
-    "/?dpr=1&rotate=0&time=1&background=1&bgDensity=0.3&bgColors=%2322D3EE%2C%23EC4899",
+    "/?dpr=1&rotate=0&time=1&background=1&bgMode=transparent&bgDensity=0.3&bgColors=%2322D3EE%2C%23EC4899",
   );
   await waitForFrames(page, 0.1);
   const sparse = await info(page);
   await page.screenshot({ path: resolve(evidence, "03-stars-custom-colors.png") });
 
-  await page.goto("/?dpr=1&rotate=0&time=1&background=1&bgDensity=1&bgGalaxy=1");
+  await page.goto("/?dpr=1&rotate=0&time=1&background=1&bgMode=transparent&bgDensity=1&bgGalaxy=1");
   await waitForFrames(page, 0.1);
   const dense = await info(page);
   await page.screenshot({ path: resolve(evidence, "04-stars-galaxy.png") });

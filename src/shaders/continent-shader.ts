@@ -31,6 +31,6 @@ ${SHARED_GLSL}
 void main() {
   if (length(gl_PointCoord - 0.5) > 0.5) discard;
   float intensity = softPoint(gl_PointCoord, 0.16);
-  gl_FragColor = vec4(vColor * vTwinkle * intensity * 1.25, intensity * uOpacity);
+  gl_FragColor = vec4(vColor * vTwinkle * intensity * 1.9, intensity * uOpacity);
 }
 `;

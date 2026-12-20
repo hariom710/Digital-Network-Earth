@@ -1,7 +1,12 @@
 import * as THREE from "three";
 import type { ResolvedBackgroundConfig } from "../../config/public.ts";
 import type { ResourceManager } from "../../core/resource-manager.ts";
-import { starFieldFragmentShader, starFieldVertexShader } from "../../shaders/star-field-shader.ts";
+import {
+  backgroundGradientFragmentShader,
+  backgroundGradientVertexShader,
+  starFieldFragmentShader,
+  starFieldVertexShader,
+} from "../../shaders/star-field-shader.ts";
 
 /** Typed uniform contract for the star-field shader. */
 export type StarFieldUniforms = {
@@ -101,9 +106,26 @@ export function createStarFieldLayer(
   points.visible = enabled;
   points.renderOrder = -1;
 
+  // Built-in mode adds a subtle cool→warm cosmic gradient behind the stars.
+  // Transparent and consumer modes never render it.
+  const gradientGeometry = resources.track(new THREE.SphereGeometry(45, 32, 16));
+  const gradientMaterial = resources.track(
+    new THREE.ShaderMaterial({
+      vertexShader: backgroundGradientVertexShader,
+      fragmentShader: backgroundGradientFragmentShader,
+      side: THREE.BackSide,
+      depthTest: false,
+      depthWrite: false,
+    }),
+  );
+  const gradient = new THREE.Mesh(gradientGeometry, gradientMaterial);
+  gradient.name = "background-gradient";
+  gradient.renderOrder = -2;
+  gradient.visible = config.enabled && config.mode === "builtin";
+
   const group = new THREE.Group();
   group.name = "star-field-group";
-  group.add(points);
+  group.add(gradient, points);
 
   let reducedMotion = config.reducedMotion;
   const inverse = new THREE.Quaternion();

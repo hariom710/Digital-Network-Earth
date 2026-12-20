@@ -90,17 +90,17 @@ export const DEFAULT_ATMOSPHERE: AtmosphereConfig = {
   color: "#3B82F6",
   secondaryColor: "#22D3EE",
   radius: 1.028,
-  intensity: 0.42,
+  intensity: 0.62,
   exponent: 2.4,
-  opacity: 0.55,
+  opacity: 0.72,
   innerRim: 0.35,
   outerGlow: 0.7,
 };
 
 export const DEFAULT_OCEAN_SHADING: OceanShadingConfig = {
   rimColor: "#163458",
-  rimStrength: 0.28,
-  illumination: 0.35,
+  rimStrength: 0.34,
+  illumination: 0.48,
 };
 
 export const DEFAULT_ROTATION: RotationConfig = {
@@ -124,15 +124,15 @@ export const DEFAULT_INTERACTION: InteractionConfig = {
 export const DEFAULT_RENDER_CONFIG: RenderConfig = {
   radius: 1,
   oceanRadius: 0.996,
-  particleSize: 2.6,
+  particleSize: 3.2,
   particleDensity: 1,
   maxDpr: 2,
-  nodeCount: 130,
-  decorativeNodeCount: 48,
-  maxDegree: 5,
-  maxConnections: 620,
+  nodeCount: 240,
+  decorativeNodeCount: 160,
+  maxDegree: 7,
+  maxConnections: 2600,
   connectionSamples: 12,
-  connectionThickness: 0.0022,
+  connectionThickness: 0.0052,
   transmissionPerConnection: 2,
   transmissionSpeed: 0.16,
   trailLength: 4,

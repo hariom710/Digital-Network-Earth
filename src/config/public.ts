@@ -71,7 +71,7 @@ const DEFAULT_CAMERA: CameraConfig = {
   fov: 42,
   near: 0.1,
   far: 100,
-  position: [0, 0.15, 3.15],
+  position: [0, 0.15, 2.4],
   minDistance: 1.6,
   maxDistance: 8,
   zoom: false,

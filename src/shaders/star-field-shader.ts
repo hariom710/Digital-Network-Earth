@@ -1,3 +1,25 @@
+export const backgroundGradientVertexShader = /* glsl */ `
+  varying vec3 vDirection;
+  void main() {
+    vDirection = normalize(position);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+export const backgroundGradientFragmentShader = /* glsl */ `
+  precision highp float;
+  varying vec3 vDirection;
+  void main() {
+    float t = clamp(0.5 + vDirection.x * 0.75, 0.0, 1.0);
+    vec3 cool = vec3(0.035, 0.115, 0.30);
+    vec3 warm = vec3(0.28, 0.035, 0.18);
+    vec3 color = mix(cool, warm, t);
+    float radial = 1.0 - clamp(length(vDirection.xy), 0.0, 1.0);
+    color *= 0.72 + 0.28 * radial;
+    gl_FragColor = vec4(color, 1.0);
+  }
+`;
+
 export const starFieldVertexShader = /* glsl */ `
   attribute float size;
   attribute vec3 color;

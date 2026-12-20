@@ -107,6 +107,18 @@ README updated (Phase 07 status, install instructions, bundle sizes, limitations
 
 Commits and full hashes are recorded in the final response; pushes to `origin main` succeeded; local and remote main synchronized. Final CI run ID, URL and conclusion are recorded in the final response after verification.
 
+## Post-verification visual refinement (owner-supplied reference)
+
+After Phase 07 verification, the owner supplied the actual reference image and reported that the running render differed. Refinements applied (all animations preserved, strict TypeScript and 52 browser tests still passing):
+
+- **Hemispheric illumination**: continent particles now use a local-X cyan/electric-blue → violet/magenta split matching the reference's two-tone lighting, replacing the previous mostly-cyan wave pattern.
+- **Network density and structure**: default node/connection budgets raised to 264 nodes / 1,349 connections; every adjacent neighbour pair is linked, producing interlocking triangles; arcs elevated above the surface; connection colors follow the same cyan/magenta split.
+- **Brighter composition**: continent glow, node size/intensity, connection opacity, atmosphere and ocean illumination increased; globe framed larger (default camera z 2.4).
+- **Built-in background**: `mode: "builtin"` now renders a subtle blue→magenta cosmic gradient behind animated stars; the demo uses it by default, while library default remains transparent and consumer-owned modes unchanged.
+- Draw calls: 6 (Earth) / 8 (Earth + stars + gradient); 78,390 rendered points; 42,328 triangles. Phase 07 evidence in `docs/Reports/Phase_07_Evidence/` was re-captured from this refined build.
+
+The owner's reference image was supplied in-conversation and is **not committed or redistributed**. Final visual acceptance remains with Hariom Balang (I-001).
+
 ## 65–67. Limitations, owner status, Phase 08 readiness
 
 Remaining: owner visual acceptance (I-001), GPU timer-query execution time unmeasured, I-006 portfolio WebGL inventory (Phase 08). Owner acceptance status: **PENDING**. Phase 08 readiness: engineering ready, but integration requires explicit authorization; no publication, release, tag, deployment or portfolio modification performed.

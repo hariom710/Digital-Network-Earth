@@ -59,19 +59,21 @@ export function createContinentLayer(
     const offset = index * 3;
     const x = sampledPositions[offset] ?? 0;
     const y = sampledPositions[offset + 1] ?? 0;
-    const z = sampledPositions[offset + 2] ?? 0;
     const latitude = Math.asin(Math.max(-1, Math.min(1, y)));
-    const longitude = Math.atan2(z, x);
     const latFactor = Math.abs(latitude) / (Math.PI / 2);
-    const wave = 0.5 + 0.5 * Math.sin(longitude * 2.2 + latitude * 1.5);
-    let color = mix(cyan, blue, Math.min(1, latFactor * 1.3 + wave * 0.25));
-    color = mix(color, violet, Math.max(0, latFactor - 0.35) * 1.4);
-    color = mix(color, magenta, Math.max(0, wave - 0.72) * 1.6);
-    if (random() > 0.985) color = mix(color, highlight, 0.8);
+
+    // Reference direction: cool cyan/electric-blue on one hemisphere, violet/magenta
+    // on the other, with a soft transition that travels with the rotating globe.
+    const hemisphere = Math.min(1, Math.max(0, 0.5 + x * 0.78));
+    const split = Math.min(1, Math.max(0, (hemisphere - 0.3) / 0.4));
+    const cool = mix(cyan, blue, Math.min(1, latFactor * 0.9 + (1 - split) * 0.25));
+    const warm = mix(violet, magenta, Math.min(1, 0.35 + latFactor * 0.5));
+    let color = mix(cool, warm, split);
+    if (random() > 0.982) color = mix(color, highlight, 0.85);
     colors[offset] = color[0];
     colors[offset + 1] = color[1];
     colors[offset + 2] = color[2];
-    sizes[index] = 0.75 + random() * 0.55;
+    sizes[index] = 0.9 + random() * 0.65;
     phases[index] = random() * Math.PI * 2;
   }
 
@@ -87,7 +89,7 @@ export function createContinentLayer(
     uPixelRatio: { value: 1 },
     uRadius: { value: config.radius + 0.003 },
     uSizeScale: { value: config.particleSize },
-    uOpacity: { value: 0.95 },
+    uOpacity: { value: 1.0 },
   };
   const material = resources.track(
     new THREE.ShaderMaterial({

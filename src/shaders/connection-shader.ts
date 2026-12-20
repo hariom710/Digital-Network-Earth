@@ -43,7 +43,7 @@ varying float vPulse;
 uniform float uOpacity;
 void main() {
   float edge = smoothstep(1.0, 0.1, abs(vSide));
-  float alpha = edge * (0.35 + 0.65 * vPulse) * uOpacity;
+  float alpha = edge * (0.55 + 0.45 * vPulse) * uOpacity;
   gl_FragColor = vec4(vColor * alpha, alpha);
 }
 `;

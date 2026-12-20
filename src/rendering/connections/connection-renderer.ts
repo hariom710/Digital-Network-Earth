@@ -96,7 +96,7 @@ export function createConnectionLayer(
     uTime: { value: 0 },
     uRadius: { value: config.radius },
     uThickness: { value: config.connectionThickness },
-    uOpacity: { value: 0.75 },
+    uOpacity: { value: 1.0 },
   };
   const material = resources.track(
     new THREE.ShaderMaterial({
